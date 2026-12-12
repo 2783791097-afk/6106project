@@ -42,3 +42,18 @@ Run `npm audit`, `npm audit --json` for dependency effects, and `npm audit --omi
 The 50 counts include dependent packages flagged through their dependencies. The two flagged direct roots are the starter's @nomicfoundation/hardhat-toolbox (high) and hardhat (low), present at 9357ab4. The other 48 are indirect in the development tree. Neither dotenv nor the added @openzeppelin/contracts was flagged. This attributes the dependency paths to the starter, without assuming its historical audit count.
 
 These packages run on the development host during compilation, testing or deployment. Their JavaScript is absent from deployed EVM bytecode. A compromised toolchain could still affect artifacts or signing operations. Keep test keys isolated, review dependency updates separately and rerun both audits before deployment. No dependency versions changed. Advisory counts can change over time.
+
+## Independent blind review (slice 3)
+
+An independent reviewer received only the spec and the `.sol` sources (no test results, no prior dispositions) and returned **no P0** and a deployable verdict. The eight P1 items below are recorded, not fixed, per the review cap policy; none blocks Sepolia deployment.
+
+| # | Location | Item | Disposition |
+|---|---|---|---|
+| 1 | DisputeResolution.rule | With no backup arbitrator, the primary stays authorized past `switchAt`; spec wording said backup-only after `switchAt` | Accepted behavior (also noted in Slither #1 above); align spec/report wording: zero backup means no time limit on the primary |
+| 2 | Escrow.resolve | No `kind` parameter; `AllocationKind.Ruling` is hardcoded instead of caller-supplied `kind == 3` | Accepted, safer than spec; align design docs |
+| 3 | Escrow._validate | Role addresses are not checked against `address(this)` / `resolver`; a party or arbitrator set to a contract address locks funds | Recorded; frontend must display arbitrators prominently and prompt off-chain confirmation before work starts |
+| 4 | Escrow._validate | `dueAt` has no upper bound (windows are capped, due dates are not) | Recorded; only the employer's own funds can be locked this way |
+| 5 | IEscrow.MAX_WINDOW | 365 days is large for a demo/testnet deployment | Recorded; state the value in the report |
+| 6 | Views | No on-chain cumulative funded/withdrawn counters and no `getLedger` / `getOrderSummary`; `getOrderWithMilestones` + `claimableOf` are provided instead | Recorded; conservation is asserted by the seeded invariant tests against a ledger oracle |
+| 7 | Tests | Reviewer could not see tests and listed boundary/negative cases to prove | Already covered by the 57-test suite (deadline boundaries, unauthorized resolve, repeat case/ruling, acceptance order 850/150, faulty-token modes, dispute isolation) |
+| 8 | Deployment | Binding cannot exclude a malicious resolver chosen by the initializer | Accepted deployer-trust item; deploy and bind in one script run, verify resolver source on Etherscan, show `resolver()` in the demo |
