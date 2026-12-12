@@ -23,15 +23,21 @@ has no monetary value.
 
 ## Source verification
 
-Pending: no Etherscan API key was configured at deployment time. To verify,
-add an `etherscan: { apiKey: process.env.ETHERSCAN_API_KEY }` section to
-`hardhat.config.js`, set `ETHERSCAN_API_KEY` in `.env`, then run:
+Verified on Etherscan (2026-12-13) with
+`npx hardhat verify --network sepolia <address> <constructor args>`; the
+`etherscan.apiKey` config reads `ETHERSCAN_API_KEY` from `.env`:
 
-```bash
-npx hardhat verify --network sepolia 0xe9be41b0a0AfE06C29f73a755987249D057E0cFa
-npx hardhat verify --network sepolia 0xdc50f80954d13665898C1b1c988109eA438BA303 0xe9be41b0a0AfE06C29f73a755987249D057E0cFa
-npx hardhat verify --network sepolia 0x27968a1ebFb5A6F8fE133a9A36759b4036c83df1 0xdc50f80954d13665898C1b1c988109eA438BA303
-```
+- MockUSDC (no constructor args):
+  [verified source](https://sepolia.etherscan.io/address/0xe9be41b0a0AfE06C29f73a755987249D057E0cFa#code)
+- Escrow (constructor arg: MockUSDC address):
+  [verified source](https://sepolia.etherscan.io/address/0xdc50f80954d13665898C1b1c988109eA438BA303#code)
+- DisputeResolution (constructor arg: Escrow address):
+  [verified source](https://sepolia.etherscan.io/address/0x27968a1ebFb5A6F8fE133a9A36759b4036c83df1#code)
+
+Note: on the deployment PC the system DNS resolved `api.etherscan.io` to an
+unreachable address, so verification ran with a Node `dns.lookup` preload
+pinning that host to a real Etherscan API IP (TLS hostname unchanged). On a
+network with working DNS the plain commands above work as-is.
 
 ## Seeded acceptance order
 
