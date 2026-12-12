@@ -89,6 +89,8 @@ describe('Caller and state checks', function () {
   it('rolls back unapproved funding and checks the earliest dueAt even in unsorted plans', async function () {
     const { escrow, input, token } = await loadFixture(setup);
     const dueAt = (await time.latest()) + 60;
+    // A restored fixture can lag wall time after a long randomized run.
+    await time.setNextBlockTimestamp(dueAt - 59);
     await escrow.createOrder({ ...input, totalAmount: usdc(400),
       milestones: [...input.milestones, { amount: usdc(200), dueAt }] });
     await expect(escrow.fund(1)).to.be.revertedWithCustomError(token, 'ERC20InsufficientAllowance');
