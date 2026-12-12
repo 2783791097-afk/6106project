@@ -1,0 +1,11 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const orders = require('./routes/orders');
+const app = express();
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
+app.use(express.json({ limit: '1mb' }));
+app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'escrow-backend' }));
+app.use('/api/orders', orders);
+const port = process.env.PORT || 4000;
+app.listen(port, () => console.log(`API listening on http://localhost:${port}`));
