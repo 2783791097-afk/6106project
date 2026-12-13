@@ -1,30 +1,67 @@
-# Project Scope — Decentralized Freelance Escrow Marketplace
+# Project Scope — TrustMilestone / Freelance Escrow Marketplace
 
-## Problem statement
-Clients and freelancers may face counterparty risk: a client may pay without receiving acceptable work, while a freelancer may deliver work without receiving payment. This project explores programmable escrow as a transparent way to hold and release funds according to agreed workflow rules. Support this problem statement with credible research, industry evidence or stakeholder interviews before final submission.
+## Problem
+
+Clients and freelancers make reciprocal commitments at different points in a
+fixed-price project. Clients want to avoid releasing payment before acceptable
+work is delivered; freelancers want confidence that the agreed funds are
+committed. Disagreements about delivery, deadlines or acceptance can delay
+settlement.
+
+This project demonstrates a milestone-based escrow workflow. It does not claim
+that a smart contract can judge work quality or eliminate fraud.
 
 ## Stakeholders
-- Client: creates a work order and deposits funds.
-- Freelancer: receives the order and submits work evidence.
-- Arbitrator: resolves a disputed order under the simplified project model.
-- Platform operator: maintains the interface and service infrastructure.
 
-## MVP features
-1. Client creates an order and deposits native testnet currency.
-2. Freelancer submits a work-evidence URI.
-3. Client releases payment after reviewing the submission.
-4. Either party can open a dispute while the order is eligible.
-5. Configured arbitrator resolves the dispute; Dispute calls Escrow to pay the selected party.
+- **Employer / Client:** defines terms, creates and funds an order, reviews
+  milestone submissions, raises disputes where eligible and withdraws credits.
+- **Freelancer:** reviews the agreed terms, submits milestone delivery hashes,
+  may raise disputes and withdraws earned credits.
+- **Primary / Backup Arbitrator:** reviews dispute evidence and issues an
+  allocation ruling according to the contract's authority-switch rules.
+- **Platform operator:** maintains the frontend, API and database projection.
+- **Evaluator / Tester:** verifies contract behavior, integration and usability.
 
-## Out of scope
-Fiat on/off ramps, cross-chain settlement, credit scoring, lending, insurance, legally binding arbitration and production custody of funds.
+## MVP functionality
 
-## Suggested measurable indicators
-- Core workflow completion rate across test scenarios.
-- Smart contract test pass rate and access-control test results.
-- Transaction confirmation time and gas consumption on selected test network.
-- User task completion time and usability feedback.
-- Correctness of settlement outcomes in dispute scenarios.
+1. Employer creates an order with 1–10 milestones, milestone amounts and due
+   dates, a terms hash, review window and arbitration window.
+2. Employer approves MockUSDC spending and funds the order.
+3. Freelancer submits a delivery hash for an eligible pending milestone.
+4. Employer approves a submitted milestone before its review deadline, or
+   either party raises a dispute.
+5. Eligible parties may add evidence to an open dispute.
+6. The eligible arbitrator rules how the disputed milestone amount is split
+   between freelancer and employer.
+7. Overdue and review-timeout paths settle eligible milestones according to
+   contract rules.
+8. Settlement creates withdrawable credits; each party withdraws their own
+   credit from Escrow.
+9. Frontend reads authoritative contract state; backend indexes verified
+   on-chain order and milestone state in PostgreSQL.
+
+## Scope boundaries
+
+- MockUSDC is a valueless demonstration token, not real USDC.
+- No fiat payments, cross-chain settlement, credit scoring, lending or insurance.
+- No claim of legally binding arbitration.
+- No claim that the backend database is authoritative for balances or status.
+- No production custody of real customer funds.
+
+## Evaluation indicators
+
+- Contract test pass rate and access-control test outcomes.
+- Correctness of milestone settlement allocations and withdrawals.
+- Gas used by key contract functions.
+- Transaction confirmation time on the selected network.
+- API health, sync success and chain/database projection consistency.
+- User task completion rate and task completion time.
 
 ## Risks and limitations
-Transactions may be irreversible; a URI does not prove work quality; a single arbitrator creates trust and availability risks; legal treatment varies by jurisdiction; public-chain transactions expose wallet addresses and transaction metadata.
+
+- A delivery hash proves only that a digest was submitted, not that work is
+  authentic or satisfactory.
+- Public-chain addresses and transactions are observable.
+- Deadline outcomes depend on block timestamps and transaction inclusion.
+- An unavailable final arbitrator can leave a dispute unresolved.
+- Users need a compatible wallet and test-network gas.

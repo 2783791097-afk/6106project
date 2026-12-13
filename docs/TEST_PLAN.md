@@ -60,3 +60,18 @@ For each snapshot compare both GET formats and the POST response with `getOrderW
 | U05 | Check the documented Sepolia deployment with a Sepolia provider | Chain ID 11155111, deployed code and all three bindings match | Pending |
 
 For manual runs record environment, actual results, transaction hashes, gas used, confirmation times and screenshots where relevant. Exclude private keys, credentials and off-chain originals.
+
+## Re-verification commands and performance evaluation
+
+Run the actual test and build commands on the final commit before submission; documentation coverage labels are not a substitute for fresh verification runs:
+
+- **Contracts (`contracts/`):** `npm ci && npx hardhat compile && npm test`
+- **Frontend (`frontend/`):** `npm ci && npm run build` (or Bun equivalents in Bun-only developer environments), followed by MetaMask browser checks for wallet connect, account/network switching, milestone actions, disputes, timeouts, and withdrawals
+- **Backend (`backend/`):** `npm ci && node --check src/server.js` and database projection checks against PostgreSQL
+
+Record measured metrics where applicable without inventing results:
+- gas used for representative contract actions;
+- transaction confirmation time and network;
+- API response time;
+- successful end-to-end scenario rate;
+- user task completion time and usability feedback.
