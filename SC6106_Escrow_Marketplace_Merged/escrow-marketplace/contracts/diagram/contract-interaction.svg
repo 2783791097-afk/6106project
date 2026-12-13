@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2070" viewBox="0 0 1440 2070" font-family="Arial, sans-serif"><title>TrustMilestone contract interaction sequence</title>
+<rect x="0" y="0" width="1440" height="2070" fill="#FFFFFF" rx="0"/>
+<text x="42" y="63" text-anchor="start" font-size="50" font-weight="700" fill="#102D46">TrustMilestone</text>
+<text x="1398" y="59" text-anchor="end" font-size="24" font-weight="700" fill="#006F69">CONTRACT INTERACTION SEQUENCE</text>
+<text x="44" y="106" text-anchor="start" font-size="24" font-weight="400" fill="#345368">Sepolia   /   Amounts in MockUSDC   /   i = milestone index   /   DR = DisputeResolution</text>
+<path d="M115 190V1930" stroke="#9BAFBC" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="36.0" y="134" width="158" height="58" fill="#102D46" rx="10"/>
+<text x="115" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Client</text>
+<path d="M335 190V1930" stroke="#9BAFBC" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="231.0" y="134" width="208" height="58" fill="#102D46" rx="10"/>
+<text x="335" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Freelancer</text>
+<path d="M555 190V1930" stroke="#9BAFBC" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="458.0" y="134" width="194" height="58" fill="#102D46" rx="10"/>
+<text x="555" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Arbitrator</text>
+<path d="M765 190V1930" stroke="#9BAFBC" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="675.0" y="134" width="180" height="58" fill="#006F69" rx="10"/>
+<text x="765" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Escrow</text>
+<path d="M1060 190V1930" stroke="#9BAFBC" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="914.0" y="134" width="292" height="58" fill="#006F69" rx="10"/>
+<text x="1060" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">DisputeResolution</text>
+<path d="M1320 190V1930" stroke="#9BAFBC" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="1233.0" y="134" width="174" height="58" fill="#006F69" rx="10"/>
+<text x="1320" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">MockUSDC</text>
+<rect x="36" y="212" width="1368" height="54" fill="#E6F3F1" rx="7"/>
+<rect x="36" y="212" width="60" height="54" fill="#006F69" rx="7"/>
+<text x="66" y="248" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">0</text>
+<text x="116" y="248" text-anchor="start" font-size="28" font-weight="700" fill="#006F69">Deployment</text>
+<text x="1380" y="247" text-anchor="end" font-size="23" font-weight="400" fill="#102D46">Once only   /   Permanent binding with no remaining admin</text>
+<rect x="60" y="280" width="1320" height="52" fill="#FFFFFF" rx="0"/>
+<text x="720" y="314" text-anchor="middle" font-size="26" font-weight="700" fill="#102D46">MockUSDC   →   Escrow(token)   →   DisputeResolution(escrow)   →   Escrow.bindResolver(DR)</text>
+<rect x="36" y="350" width="1368" height="54" fill="#E6F3F1" rx="7"/>
+<rect x="36" y="350" width="60" height="54" fill="#006F69" rx="7"/>
+<text x="66" y="386" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">1</text>
+<text x="116" y="386" text-anchor="start" font-size="28" font-weight="700" fill="#006F69">Order creation and funding</text>
+<text x="1380" y="385" text-anchor="end" font-size="23" font-weight="400" fill="#102D46">Order total  1,000     /     Milestones  200  +  500  +  300</text>
+<path d="M115 467H765" stroke="#006F69" stroke-width="3"/>
+<path d="M765 467l-16 -8v16Z" fill="#006F69"/>
+<circle cx="115" cy="467" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="323.3" y="428.0" width="233.5" height="32.0" fill="white"/>
+<text x="440.0" y="453" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">createOrder(input)</text>
+<rect x="896.9" y="432.0" width="478.1" height="30.0" fill="white"/>
+<text x="1368" y="455" text-anchor="end" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">The client sets the milestones and arbitrators.</text>
+<path d="M115 537H1320" stroke="#006F69" stroke-width="3"/>
+<path d="M1320 537l-16 -8v16Z" fill="#006F69"/>
+<circle cx="115" cy="537" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="571.3" y="498.0" width="292.4" height="32.0" fill="white"/>
+<text x="717.5" y="523" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">approve(Escrow, 1,000)</text>
+<path d="M115 607H765" stroke="#006F69" stroke-width="3"/>
+<path d="M765 607l-16 -8v16Z" fill="#006F69"/>
+<circle cx="115" cy="607" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="354.5" y="568.0" width="170.9" height="32.0" fill="white"/>
+<text x="440.0" y="593" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">fund(orderId)</text>
+<path d="M765 677H1320" stroke="#006F69" stroke-width="3"/>
+<path d="M1320 677l-16 -8v16Z" fill="#006F69"/>
+<circle cx="765" cy="677" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="828.9" y="638.0" width="427.1" height="32.0" fill="white"/>
+<text x="1042.5" y="663" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">transferFrom(client, escrow, 1,000)</text>
+<rect x="63.0" y="642.0" width="602.1" height="30.0" fill="white"/>
+<text x="70" y="665" text-anchor="start" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Escrow checks the net amount received before activation.</text>
+<rect x="36" y="709" width="1368" height="54" fill="#E6F3F1" rx="7"/>
+<rect x="36" y="709" width="60" height="54" fill="#006F69" rx="7"/>
+<text x="66" y="745" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">2</text>
+<text x="116" y="745" text-anchor="start" font-size="28" font-weight="700" fill="#006F69">Milestone approval</text>
+<text x="1380" y="744" text-anchor="end" font-size="23" font-weight="400" fill="#102D46">Happy path   /   Applies to the 200 and 300 milestones</text>
+<path d="M335 826H765" stroke="#006F69" stroke-width="3"/>
+<path d="M765 826l-16 -8v16Z" fill="#006F69"/>
+<circle cx="335" cy="826" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="355.5" y="787.0" width="389.1" height="32.0" fill="white"/>
+<text x="550.0" y="812" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">submit(orderId, i, deliveryHash)</text>
+<rect x="802.7" y="791.0" width="572.3" height="30.0" fill="white"/>
+<text x="1368" y="814" text-anchor="end" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Only the hash goes on chain. Evidence stays off chain.</text>
+<path d="M115 896H765" stroke="#006F69" stroke-width="3"/>
+<path d="M765 896l-16 -8v16Z" fill="#006F69"/>
+<circle cx="115" cy="896" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="264.9" y="857.0" width="350.2" height="32.0" fill="white"/>
+<text x="440.0" y="882" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">approveMilestone(orderId, i)</text>
+<rect x="802.3" y="861.0" width="572.7" height="30.0" fill="white"/>
+<text x="1368" y="884" text-anchor="end" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">claimable[freelancer] += amount  ·  No tokens move yet.</text>
+<rect x="36" y="928" width="1368" height="54" fill="#FFF1DE" rx="7"/>
+<rect x="36" y="928" width="60" height="54" fill="#985009" rx="7"/>
+<text x="66" y="964" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">3</text>
+<text x="116" y="964" text-anchor="start" font-size="28" font-weight="700" fill="#985009">Dispute resolution</text>
+<text x="1380" y="963" text-anchor="end" font-size="23" font-weight="400" fill="#102D46">Only milestone i freezes. Other milestones can still settle.</text>
+<path d="M115 1045H765" stroke="#985009" stroke-width="3"/>
+<path d="M765 1045l-16 -8v16Z" fill="#985009"/>
+<circle cx="115" cy="1045" r="6" fill="#FFFFFF" stroke="#985009" stroke-width="3"/>
+<circle cx="335" cy="1045" r="6" fill="#FFFFFF" stroke="#985009" stroke-width="3"/>
+<rect x="217.7" y="1006.0" width="444.7" height="32.0" fill="white"/>
+<text x="440.0" y="1031" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">raiseDispute(orderId, i, reasonHash)</text>
+<rect x="894.3" y="1010.0" width="480.7" height="30.0" fill="white"/>
+<text x="1368" y="1033" text-anchor="end" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Either party can open a dispute during review.</text>
+<path d="M765 1117H1060" stroke="#985009" stroke-width="3"/>
+<path d="M1060 1117l-16 -8v16Z" fill="#985009"/>
+<circle cx="765" cy="1117" r="6" fill="#985009" stroke="#985009" stroke-width="3"/>
+<rect x="657.5" y="1078.0" width="510.0" height="32.0" fill="white"/>
+<text x="912.5" y="1103" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">openCase(orderId, i, opener, reasonHash)</text>
+<rect x="63.0" y="1082.0" width="566.3" height="30.0" fill="white"/>
+<text x="70" y="1105" text-anchor="start" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">If opening the case fails, the entire transaction reverts.</text>
+<path d="M115 1189H1060" stroke="#985009" stroke-width="3"/>
+<path d="M1060 1189l-16 -8v16Z" fill="#985009"/>
+<circle cx="115" cy="1189" r="6" fill="#FFFFFF" stroke="#985009" stroke-width="3"/>
+<circle cx="335" cy="1189" r="6" fill="#FFFFFF" stroke="#985009" stroke-width="3"/>
+<rect x="397.8" y="1150.0" width="379.4" height="32.0" fill="white"/>
+<text x="587.5" y="1175" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">addEvidence(orderId, i, digest)</text>
+<rect x="1243.4" y="1154.0" width="132.1" height="30.0" fill="white"/>
+<text x="1368" y="1177" text-anchor="end" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Either party</text>
+<rect x="172.8" y="1209.0" width="1094.3" height="30.0" fill="white"/>
+<text x="720" y="1232" text-anchor="middle" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">DR accepts each evidence hash once per case. At switchAt, the backup arbitrator takes over if configured.</text>
+<path d="M555 1302H1060" stroke="#985009" stroke-width="3"/>
+<path d="M1060 1302l-16 -8v16Z" fill="#985009"/>
+<circle cx="555" cy="1302" r="6" fill="#985009" stroke="#985009" stroke-width="3"/>
+<rect x="660.2" y="1263.0" width="294.7" height="32.0" fill="white"/>
+<text x="807.5" y="1288" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">rule(orderId, i, 350, 150)</text>
+<rect x="63.0" y="1267.0" width="407.1" height="30.0" fill="white"/>
+<text x="70" y="1290" text-anchor="start" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">350 to the freelancer  /  150 to the client</text>
+<path d="M1060 1374H765" stroke="#985009" stroke-width="3"/>
+<path d="M765 1374l16 -8v16Z" fill="#985009"/>
+<circle cx="1060" cy="1374" r="6" fill="#985009" stroke="#985009" stroke-width="3"/>
+<rect x="744.3" y="1335.0" width="336.4" height="32.0" fill="white"/>
+<text x="912.5" y="1360" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">resolve(orderId, i, 350, 150)</text>
+<rect x="63.0" y="1339.0" width="585.5" height="30.0" fill="white"/>
+<text x="70" y="1362" text-anchor="start" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Bound DR only  ·  Split must equal the milestone amount.</text>
+<rect x="36" y="1406" width="1368" height="54" fill="#E6F3F1" rx="7"/>
+<rect x="36" y="1406" width="60" height="54" fill="#006F69" rx="7"/>
+<text x="66" y="1442" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">4</text>
+<text x="116" y="1442" text-anchor="start" font-size="28" font-weight="700" fill="#006F69">Timeout paths</text>
+<text x="1380" y="1441" text-anchor="end" font-size="23" font-weight="400" fill="#102D46">Alternative outcomes for an overdue delivery or a silent client</text>
+<path d="M115 1523H765" stroke="#006F69" stroke-width="3"/>
+<path d="M765 1523l-16 -8v16Z" fill="#006F69"/>
+<circle cx="115" cy="1523" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="281.6" y="1484.0" width="316.8" height="32.0" fill="white"/>
+<text x="440.0" y="1509" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">refundOverdue(orderId, i)</text>
+<rect x="879.0" y="1488.0" width="496.6" height="30.0" fill="white"/>
+<text x="1368" y="1511" text-anchor="end" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Missed delivery deadline  →  Full refund to client</text>
+<path d="M335 1595H765" stroke="#006F69" stroke-width="3"/>
+<path d="M765 1595l-16 -8v16Z" fill="#006F69"/>
+<circle cx="335" cy="1595" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="357.8" y="1556.0" width="384.5" height="32.0" fill="white"/>
+<text x="550.0" y="1581" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">claimReviewTimeout(orderId, i)</text>
+<rect x="914.8" y="1560.0" width="461.5" height="30.0" fill="white"/>
+<text x="1368" y="1583" text-anchor="end" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Review expired  →  Full release to freelancer</text>
+<rect x="36" y="1627" width="1368" height="54" fill="#E6F3F1" rx="7"/>
+<rect x="36" y="1627" width="60" height="54" fill="#006F69" rx="7"/>
+<text x="66" y="1663" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">5</text>
+<text x="116" y="1663" text-anchor="start" font-size="28" font-weight="700" fill="#006F69">Withdrawal (pull payment)</text>
+<text x="1380" y="1662" text-anchor="end" font-size="23" font-weight="400" fill="#102D46">Escrow zeroes the caller’s credit before paying only that caller.</text>
+<path d="M335 1744H765" stroke="#006F69" stroke-width="3"/>
+<path d="M765 1744l-16 -8v16Z" fill="#006F69"/>
+<circle cx="335" cy="1744" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="436.4" y="1705.0" width="226.1" height="32.0" fill="white"/>
+<text x="550.0" y="1730" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">withdraw(orderId)</text>
+<rect x="994.7" y="1709.0" width="380.3" height="30.0" fill="white"/>
+<text x="1368" y="1732" text-anchor="end" font-size="23" font-weight="400" fill="#345368" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Freelancer credit  =  200 + 350 + 300</text>
+<path d="M765 1803H1320" stroke="#006F69" stroke-width="3"/>
+<path d="M1320 1803l-16 -8v16Z" fill="#006F69"/>
+<circle cx="765" cy="1803" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="893.8" y="1764.0" width="297.5" height="32.0" fill="white"/>
+<text x="1042.5" y="1789" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">transfer(freelancer, 850)</text>
+<path d="M115 1862H765" stroke="#006F69" stroke-width="3"/>
+<path d="M765 1862l-16 -8v16Z" fill="#006F69"/>
+<circle cx="115" cy="1862" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="326.4" y="1823.0" width="226.1" height="32.0" fill="white"/>
+<text x="440.0" y="1848" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">withdraw(orderId)</text>
+<path d="M765 1921H1320" stroke="#006F69" stroke-width="3"/>
+<path d="M1320 1921l-16 -8v16Z" fill="#006F69"/>
+<circle cx="765" cy="1921" r="6" fill="#006F69" stroke="#006F69" stroke-width="3"/>
+<rect x="920.2" y="1882.0" width="244.6" height="32.0" fill="white"/>
+<text x="1042.5" y="1907" text-anchor="middle" font-size="25" font-weight="700" fill="#102D46" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">transfer(client, 150)</text>
+<rect x="36" y="1954" width="1368" height="80" fill="#102D46" rx="9"/>
+<text x="720" y="1987" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Escrow token balance = unsettled escrow (including disputed funds) + total claimable</text>
+<text x="720" y="2019" text-anchor="middle" font-size="23" font-weight="700" fill="#9EE7D9">After withdrawals   /   Freelancer 850   ·   Client 150   ·   Escrow 0</text>
+</svg>

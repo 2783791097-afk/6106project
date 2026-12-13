@@ -1,0 +1,193 @@
+{
+  "MockUSDC": [
+    {
+      "name": "ERC20InsufficientAllowance",
+      "signature": "ERC20InsufficientAllowance(address,uint256,uint256)",
+      "selector": "0xfb8f41b2"
+    },
+    {
+      "name": "ERC20InsufficientBalance",
+      "signature": "ERC20InsufficientBalance(address,uint256,uint256)",
+      "selector": "0xe450d38c"
+    },
+    {
+      "name": "ERC20InvalidApprover",
+      "signature": "ERC20InvalidApprover(address)",
+      "selector": "0xe602df05"
+    },
+    {
+      "name": "ERC20InvalidReceiver",
+      "signature": "ERC20InvalidReceiver(address)",
+      "selector": "0xec442f05"
+    },
+    {
+      "name": "ERC20InvalidSender",
+      "signature": "ERC20InvalidSender(address)",
+      "selector": "0x96c6fd1e"
+    },
+    {
+      "name": "ERC20InvalidSpender",
+      "signature": "ERC20InvalidSpender(address)",
+      "selector": "0x94280d62"
+    },
+    {
+      "name": "FaucetLimitExceeded",
+      "signature": "FaucetLimitExceeded()",
+      "selector": "0x0595c6b8"
+    }
+  ],
+  "Escrow": [
+    {
+      "name": "AlreadyBound",
+      "signature": "AlreadyBound()",
+      "selector": "0x682a9065"
+    },
+    {
+      "name": "DeadlinePassed",
+      "signature": "DeadlinePassed()",
+      "selector": "0x70f65caa"
+    },
+    {
+      "name": "EmptyHash",
+      "signature": "EmptyHash()",
+      "selector": "0x70df377c"
+    },
+    {
+      "name": "FundingMismatch",
+      "signature": "FundingMismatch()",
+      "selector": "0xb84a1afb"
+    },
+    {
+      "name": "InvalidAmount",
+      "signature": "InvalidAmount()",
+      "selector": "0x2c5211c6"
+    },
+    {
+      "name": "InvalidDeadline",
+      "signature": "InvalidDeadline()",
+      "selector": "0x769d11e4"
+    },
+    {
+      "name": "InvalidMilestoneCount",
+      "signature": "InvalidMilestoneCount()",
+      "selector": "0xf924cbe4"
+    },
+    {
+      "name": "InvalidMilestoneStatus",
+      "signature": "InvalidMilestoneStatus()",
+      "selector": "0x33abec19"
+    },
+    {
+      "name": "InvalidOrderStatus",
+      "signature": "InvalidOrderStatus()",
+      "selector": "0x2916ae33"
+    },
+    {
+      "name": "InvalidResolver",
+      "signature": "InvalidResolver()",
+      "selector": "0x6da3f654"
+    },
+    {
+      "name": "InvalidRoles",
+      "signature": "InvalidRoles()",
+      "selector": "0xe9d9f874"
+    },
+    {
+      "name": "InvalidSplit",
+      "signature": "InvalidSplit()",
+      "selector": "0xbcd55b0f"
+    },
+    {
+      "name": "InvalidToken",
+      "signature": "InvalidToken()",
+      "selector": "0xc1ab6dc1"
+    },
+    {
+      "name": "InvalidWindow",
+      "signature": "InvalidWindow()",
+      "selector": "0x392334ed"
+    },
+    {
+      "name": "NothingToWithdraw",
+      "signature": "NothingToWithdraw()",
+      "selector": "0xd0d04f60"
+    },
+    {
+      "name": "ReentrancyGuardReentrantCall",
+      "signature": "ReentrancyGuardReentrantCall()",
+      "selector": "0x3ee5aeb5"
+    },
+    {
+      "name": "ResolverNotBound",
+      "signature": "ResolverNotBound()",
+      "selector": "0x3ecff31d"
+    },
+    {
+      "name": "SafeERC20FailedOperation",
+      "signature": "SafeERC20FailedOperation(address)",
+      "selector": "0x5274afe7"
+    },
+    {
+      "name": "TooEarly",
+      "signature": "TooEarly()",
+      "selector": "0x085de625"
+    },
+    {
+      "name": "TotalMismatch",
+      "signature": "TotalMismatch()",
+      "selector": "0x8297ae7f"
+    },
+    {
+      "name": "Unauthorized",
+      "signature": "Unauthorized()",
+      "selector": "0x82b42900"
+    },
+    {
+      "name": "UnknownMilestone",
+      "signature": "UnknownMilestone()",
+      "selector": "0xd4c95b05"
+    },
+    {
+      "name": "UnknownOrder",
+      "signature": "UnknownOrder()",
+      "selector": "0xb838de96"
+    }
+  ],
+  "DisputeResolution": [
+    {
+      "name": "CaseAlreadyExists",
+      "signature": "CaseAlreadyExists()",
+      "selector": "0x435062f5"
+    },
+    {
+      "name": "CaseNotOpen",
+      "signature": "CaseNotOpen()",
+      "selector": "0x86bfd4ed"
+    },
+    {
+      "name": "DuplicateEvidence",
+      "signature": "DuplicateEvidence()",
+      "selector": "0x5be07e5e"
+    },
+    {
+      "name": "EmptyHash",
+      "signature": "EmptyHash()",
+      "selector": "0x70df377c"
+    },
+    {
+      "name": "InvalidEscrow",
+      "signature": "InvalidEscrow()",
+      "selector": "0xc4c3834b"
+    },
+    {
+      "name": "ReentrancyGuardReentrantCall",
+      "signature": "ReentrancyGuardReentrantCall()",
+      "selector": "0x3ee5aeb5"
+    },
+    {
+      "name": "Unauthorized",
+      "signature": "Unauthorized()",
+      "selector": "0x82b42900"
+    }
+  ]
+}
