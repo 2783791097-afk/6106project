@@ -1,6 +1,6 @@
-# TrustMilestone · SC6106 escrow marketplace
+# TrustMilestone · SC6106 Escrow Marketplace
 
-The employer deposits MockUSDC into Escrow once. Each milestone can settle independently by approval, timeout or a DisputeResolution (DR) ruling. Settlement creates a credit. Each party withdraws their own credit from Escrow. Use local or testnet funds only.
+The employer deposits MockUSDC into Escrow once. Each milestone can settle independently by approval, timeout or a DisputeResolution (DR) ruling. Settlement creates a credit. Each party withdraws their own credit from Escrow. Use local or testnet funds only. See [docs/MERGE_NOTES.md](docs/MERGE_NOTES.md) for repository consolidation notes and active component manifest.
 
 ## Run locally
 
