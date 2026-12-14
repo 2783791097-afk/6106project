@@ -1,0 +1,315 @@
+{
+  "title": "TrustMilestone",
+  "date": "2026-12-14",
+  "sourceCommit": "519001a30fbe4a24a52fad053a769da0885962a0",
+  "aspectRatio": "16:9",
+  "font": "Arial",
+  "slides": [
+    {
+      "title": "TrustMilestone",
+      "subtitle": "SC6106 Enterprise Financial DApp",
+      "lines": [
+        "Milestone escrow marketplace",
+        "Member 5 system verification and evaluation"
+      ],
+      "notes": [
+        "Our question is whether confirmed escrow outcomes remain correct and understandable across the application."
+      ],
+      "sources": [
+        "README.md and docs/PROJECT_SCOPE.md"
+      ]
+    },
+    {
+      "title": "Payment commitment before delivery",
+      "lines": [
+        "Employers need evidence of acceptable work before releasing payment.",
+        "Freelancers need proof that the agreed budget is available.",
+        "Disagreements about quality and deadlines can delay settlement."
+      ],
+      "notes": [
+        "Frame this as the design problem. We have not measured marketplace demand or reductions in fraud."
+      ],
+      "sources": [
+        "docs/PROJECT_SCOPE.md"
+      ]
+    },
+    {
+      "title": "A deposit supports independent milestones",
+      "lines": [
+        "The employer deposits the full MockUSDC budget once.",
+        "Each milestone can settle through approval, timeout or arbitration.",
+        "Settlement creates credit. Each party withdraws their own tokens.",
+        "MockUSDC is a demonstration token with no monetary value."
+      ],
+      "notes": [
+        "Explain the distinction between allocation and token receipt before showing the workflow."
+      ],
+      "sources": [
+        "contracts/INTERFACE.md and Escrow.sol"
+      ]
+    },
+    {
+      "title": "Financial state stays on chain",
+      "diagram": [
+        "React UI and injected wallet",
+        "MockUSDC / Escrow / DisputeResolution",
+        "Express API",
+        "PostgreSQL snapshots"
+      ],
+      "lines": [
+        "Wallet signatures authorize transactions.",
+        "The API verifies deployed code and contract bindings before indexing."
+      ],
+      "notes": [
+        "Show the UI-to-wallet transaction path and separate API projection path. The frontend reads order state directly from contracts."
+      ],
+      "sources": [
+        "docs/ARCHITECTURE.md, frontend/src/App.jsx, backend/src/server.js"
+      ]
+    },
+    {
+      "title": "The 1000-token acceptance workflow",
+      "table": {
+        "headers": [
+          "Milestone",
+          "Decision",
+          "Freelancer",
+          "Employer"
+        ],
+        "rows": [
+          [
+            "200",
+            "Approval",
+            "200",
+            "0"
+          ],
+          [
+            "500",
+            "Arbitration",
+            "350",
+            "150"
+          ],
+          [
+            "300",
+            "Approval",
+            "300",
+            "0"
+          ],
+          [
+            "1000 total",
+            "Final allocation",
+            "850",
+            "150"
+          ]
+        ]
+      },
+      "notes": [
+        "Walk through the table. The disputed item freezes independently while another item can settle. The system test checks wallet deltas after both withdrawals."
+      ],
+      "sources": [
+        "qa/system.test.cjs M5-SYS-01 and recorded transactions.json"
+      ]
+    },
+    {
+      "title": "Arbitration enforces authority and totals",
+      "lines": [
+        "Parties submit evidence digests while the case is open.",
+        "A ruling must allocate exactly the disputed milestone amount.",
+        "The primary rules before switchAt. A configured backup rules from that time.",
+        "With no backup, the primary remains eligible indefinitely."
+      ],
+      "notes": [
+        "An inactive final arbitrator can leave a dispute frozen. A hash does not prove that work is satisfactory."
+      ],
+      "sources": [
+        "contracts/DisputeResolution.sol and contracts/INTERFACE.md"
+      ]
+    },
+    {
+      "title": "Verify each application boundary",
+      "lines": [
+        "Compare confirmed contract fields with HTTP responses and direct SQL.",
+        "Inject faults only into a unique local test database and RPC bridge.",
+        "Exercise the production UI in Chromium with a local wallet adapter.",
+        "Retain raw samples, receipts, source digests and failure evidence."
+      ],
+      "notes": [
+        "The adapter forwards real local transactions. Wrong-network and rejection cases are simulated. Actual MetaMask UI acceptance remains manual."
+      ],
+      "sources": [
+        "qa/harness.cjs, qa/assert-snapshot.cjs, qa/browser/marketplace.spec.cjs"
+      ]
+    },
+    {
+      "title": "Verified local test results",
+      "table": {
+        "headers": [
+          "Evidence",
+          "Executed result"
+        ],
+        "rows": [
+          [
+            "Existing team contract tests",
+            "57 passed"
+          ],
+          [
+            "Solidity compilation",
+            "20 files, version 0.8.24"
+          ],
+          [
+            "Member 5 system checks",
+            "10/10 passed"
+          ],
+          [
+            "Browser scenarios",
+            "6/6 passed"
+          ],
+          [
+            "Client JSON errors",
+            "400 invalid JSON, 413 oversized body"
+          ]
+        ]
+      },
+      "notes": [
+        "Do not count the browser aggregate twice. The original parser returned 503. The defect reproduction remains archived alongside the corrected regression result."
+      ],
+      "sources": [
+        "docs/member5/TEST_REPORT.md and qa/results/recorded/source-manifest.json"
+      ]
+    },
+    {
+      "title": "Local API latency and retrieval",
+      "table": {
+        "headers": [
+          "List workers",
+          "P50 ms",
+          "P95 ms",
+          "P99 ms",
+          "Requests/s"
+        ],
+        "rows": [
+          [
+            "1",
+            "84.0",
+            "98.5",
+            "101.0",
+            "11.8"
+          ],
+          [
+            "4",
+            "94.9",
+            "100.7",
+            "102.3",
+            "42.8"
+          ],
+          [
+            "8",
+            "118.1",
+            "128.0",
+            "132.2",
+            "64.1"
+          ]
+        ]
+      },
+      "lines": [
+        "60 measured requests per cell. 0 errors across 540 API requests.",
+        "Retrieval also tested 1004 indexed rows. The response remains capped at 100."
+      ],
+      "notes": [
+        "All services share a local Windows host. SQL scaling rows are synthetic index fixtures. Short closed-loop cells do not establish production capacity or Ethereum performance."
+      ],
+      "sources": [
+        "qa/results/recorded/api-benchmark.json and retrieval-scalability.json"
+      ]
+    },
+    {
+      "title": "Gas depends on transaction state",
+      "table": {
+        "headers": [
+          "Call",
+          "Samples",
+          "Min gas",
+          "Max gas"
+        ],
+        "rows": [
+          [
+            "createOrder",
+            "4",
+            "315458",
+            "468176"
+          ],
+          [
+            "fund",
+            "3",
+            "100018",
+            "191152"
+          ],
+          [
+            "submit",
+            "6",
+            "92066",
+            "92090"
+          ],
+          [
+            "raiseDispute",
+            "3",
+            "309702",
+            "309714"
+          ],
+          [
+            "rule.primary",
+            "2",
+            "166619",
+            "196370"
+          ],
+          [
+            "withdraw.freelancer",
+            "1",
+            "63776",
+            "63776"
+          ]
+        ]
+      },
+      "lines": [
+        "Receipt gas comes from actual local transactions.",
+        "Local send-to-receipt times measure Hardhat automining."
+      ],
+      "notes": [
+        "Use the full report for exact receipt hashes and time definitions. No public testnet confirmation times were measured by Member 5."
+      ],
+      "sources": [
+        "qa/results/recorded/transactions.json and gas-summary.json"
+      ]
+    },
+    {
+      "title": "Usability needs observed user tasks",
+      "lines": [
+        "Employers inspect funding and approve deliveries.",
+        "Freelancers distinguish earned credit from withdrawn tokens.",
+        "Arbitrators understand evidence, eligibility and the exact split.",
+        "The study procedure and questionnaire are ready. No participant sessions have run."
+      ],
+      "notes": [
+        "Proposed pilot metrics are unaided completion, task time, errors and 1-5 feedback. Do not imply stakeholder satisfaction from automated tests."
+      ],
+      "sources": [
+        "docs/member5/USER_TESTING.md"
+      ]
+    },
+    {
+      "title": "Remaining release gates",
+      "lines": [
+        "Execute actual MetaMask and accessibility acceptance.",
+        "Observe users and validate public deployment separately.",
+        "Add replay and reorganization recovery, pagination and deployment hardening.",
+        "Address inactive final arbitrators and evidence retention before practical adoption."
+      ],
+      "notes": [
+        "Close by distinguishing the verified local mechanism from production readiness. The 10-minute live script supplies fallback steps when a dependency is unavailable."
+      ],
+      "sources": [
+        "docs/member5/BUG_REPORT.md, USER_TESTING.md and DEMO_SCRIPT.md"
+      ]
+    }
+  ]
+}

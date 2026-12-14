@@ -6,3 +6,7 @@ artifacts/
 cache/
 coverage/
 dist/
+.vercel/
+.render/
+.DS_Store
+*.log

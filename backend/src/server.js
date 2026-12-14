@@ -189,6 +189,9 @@ app.get('/api/orders/:id', wrap(async (req, res) => {
 }));
 
 app.use((err, req, res, next) => {
+  // Body-parser errors describe the request, not RPC/database availability.
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON body' });
+  if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Request body too large' });
   console.error(err.message);
   res.status(503).json({ error: 'Service unavailable; check RPC and database configuration' });
 });

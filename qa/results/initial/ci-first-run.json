@@ -1,0 +1,10 @@
+{
+  "commit": "cd66ba5b9508fc60019a36934b7a8dbf926012f1",
+  "runId": 49229913440,
+  "jobId": 151451163813,
+  "job": "member5-system",
+  "runner": "ubuntu-26.04 selected by ubuntu-latest",
+  "status": "failed during Chromium installation; system tests skipped",
+  "diagnostic": "Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.58.2!",
+  "resolution": "Pin the new system job to ubuntu-24.04 and execute a new hosted run"
+}

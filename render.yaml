@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: sc6106-escrow-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: RPC_URL
+        value: https://ethereum-sepolia-rpc.publicnode.com
+      - key: ESCROW_ADDRESS
+        value: "0xdc50f80954d13665898C1b1c988109eA438BA303"
+      - key: DISPUTE_ADDRESS
+        value: "0x27968a1ebFb5A6F8fE133a9A36759b4036c83df1"
+      - key: TOKEN_ADDRESS
+        value: "0xe9be41b0a0AfE06C29f73a755987249D057E0cFa"

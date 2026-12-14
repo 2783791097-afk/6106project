@@ -145,8 +145,6 @@ Executed live end-to-end transaction verification on **Ethereum Sepolia (`Chain 
 
 ## Remaining Dependencies / Not Yet Executed
 
-The following end-to-end integration and delivery milestones remain pending:
-
-1. **Live Express Backend & PostgreSQL Synchronization**: End-to-end `GET /api/health`, `GET /api/orders`, `GET /api/orders/:id`, and `POST /api/orders/:id/sync` verification requires a running Express backend and PostgreSQL database instance connected to Sepolia/Hardhat RPC.
-2. **Public Frontend Deployment**: Production hosting configuration and live URL verification remain pending.
-3. **Final Academic Deliverables**: User manual, UI diagrams, and final test report will be produced once backend sync and deployment are finalized.
+- **Live Express Backend & PostgreSQL Synchronization**: End-to-end `GET /api/health`, `GET /api/orders`, `GET /api/orders/:id`, and `POST /api/orders/:id/sync` verification remains pending a live deployed Render/Supabase backend URL (`docs/CLOUD_DEPLOYMENT.md` currently configures a placeholder `VITE_API_BASE_URL=https://api-placeholder.invalid`). Offline graceful degradation and HTTP 503 sync retry are verified.
+- **Public Production URL**: Vercel preview deployment (`frontend/vercel.json`) is `Ready`; production custom/public access without SSO protection awaits final Render + Vercel wiring.
+- **Completed Member 3 Repository Deliverables**: `docs/FRONTEND_UI_DIAGRAM.md`, `docs/FRONTEND_USER_MANUAL.md`, `docs/FRONTEND_TEST_REPORT.md`, and `docs/FRONTEND_DEVELOPMENT_LOG.md`.

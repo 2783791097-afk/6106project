@@ -1,0 +1,62 @@
+[
+  {
+    "id": "M5-API-01",
+    "title": "health, schema reapplication, malformed IDs and missing resources",
+    "status": "passed",
+    "elapsedMs": 603.7063000000003
+  },
+  {
+    "id": "M5-SYS-01",
+    "title": "fund, approve, dispute, evidence, split and withdrawals agree across API and SQL",
+    "status": "passed",
+    "elapsedMs": 3590.3617
+  },
+  {
+    "id": "M5-SYS-02",
+    "title": "deadline and backup transitions project correctly; concurrent cases stay isolated",
+    "status": "passed",
+    "elapsedMs": 1562.2065999999995
+  },
+  {
+    "id": "M5-DB-01",
+    "title": "idempotent and concurrent sync, exact uint256, foreign keys and rollback",
+    "status": "passed",
+    "elapsedMs": 2315.2492999999995
+  },
+  {
+    "id": "M5-DB-02",
+    "title": "list limit and deployment namespace exclude foreign-chain fixtures",
+    "status": "passed",
+    "elapsedMs": 327.45560000000114
+  },
+  {
+    "id": "M5-REC-01",
+    "title": "database and RPC interruption recover without resending chain transactions",
+    "status": "passed",
+    "elapsedMs": 4453.9005
+  },
+  {
+    "id": "M5-API-02",
+    "title": "JSON body errors and oversized bodies are observable",
+    "status": "passed",
+    "elapsedMs": 96.80919999999969
+  },
+  {
+    "id": "M5-PERF-01",
+    "title": "controlled API concurrency exports measured distributions",
+    "status": "passed",
+    "elapsedMs": 25755.3042
+  },
+  {
+    "id": "M5-PERF-02",
+    "title": "retrieval scales across bounded SQL fixture sizes",
+    "status": "passed",
+    "elapsedMs": 6184.169900000001
+  },
+  {
+    "id": "M5-UI-01",
+    "title": "browser suite against real local contracts and production frontend",
+    "status": "passed",
+    "elapsedMs": 25353.717000000004
+  }
+]

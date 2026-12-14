@@ -1,0 +1,37 @@
+{
+  "testedCommit": "519001a30fbe4a24a52fad053a769da0885962a0",
+  "timestamp": "2026-12-14T06:41:25.483Z",
+  "node": "v24.18.0",
+  "platform": "win32",
+  "arch": "x64",
+  "results": [
+    {
+      "name": "compile",
+      "command": "node node_modules/hardhat/internal/cli/cli.js compile --force",
+      "directory": "contracts",
+      "exitCode": 0,
+      "elapsedMs": 3943
+    },
+    {
+      "name": "existing-contract-tests",
+      "command": "node node_modules/hardhat/internal/cli/cli.js test",
+      "directory": "contracts",
+      "exitCode": 0,
+      "elapsedMs": 29518
+    },
+    {
+      "name": "frontend-build",
+      "command": "node node_modules/vite/bin/vite.js build",
+      "directory": "frontend",
+      "exitCode": 0,
+      "elapsedMs": 2980
+    },
+    {
+      "name": "backend-syntax",
+      "command": "node --check src/server.js",
+      "directory": "backend",
+      "exitCode": 0,
+      "elapsedMs": 95
+    }
+  ]
+}
