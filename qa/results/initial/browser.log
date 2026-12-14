@@ -1,0 +1,96 @@
+
+Running 6 tests using 1 worker
+
+(node:20772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 browser\marketplace.spec.cjs:50:1 › M5-UI-02 application loads without wallet and has accessible form labels (2.7s)
+  ok 2 browser\marketplace.spec.cjs:63:1 › M5-UI-03 simulated unsupported network prevents connection (830ms)
+  ok 3 browser\marketplace.spec.cjs:70:1 › M5-UI-04 simulated wallet rejection gives actionable feedback (741ms)
+  x  4 browser\marketplace.spec.cjs:76:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation (7.9s)
+(node:3552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 browser\marketplace.spec.cjs:94:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal (1.5m)
+(node:25836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 6 browser\marketplace.spec.cjs:145:1 › M5-UI-07 sync failure retries only indexing; rejected transaction leaves chain unchanged (2.8s)
+
+
+  1) browser\marketplace.spec.cjs:76:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByText('0x70997970C51812dc3A010C7d01b50e0d17dc79C8', { exact: true }).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByText('0x70997970C51812dc3A010C7d01b50e0d17dc79C8', { exact: true }).first()[22m
+
+
+      86 |   await expect(page.locator('.status')).toContainText('enter a valid 0x address');
+      87 |   await role(page, 1);
+    > 88 |   await expect(page.getByText(runtime.accounts[1], { exact: true }).first()).toBeVisible();
+         |                                                                              ^
+      89 |   await page.evaluate(() => window.walletTest.switchNetwork());
+      90 |   await expect(page.locator('.status')).toContainText('Reconnect');
+      91 |   await expect(page.getByRole('button', { name: 'Create, approve & fund' })).toBeDisabled();
+        at C:\Users\Zimeng Tang\COURSE_IN_NTU\SC6106\6106project\qa\browser\marketplace.spec.cjs:88:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\marketplace-M5-UI-05-real--bfde2--form-limits-and-validation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\marketplace-M5-UI-05-real--bfde2--form-limits-and-validation\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\marketplace-M5-UI-05-real--bfde2--form-limits-and-validation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\marketplace-M5-UI-05-real--bfde2--form-limits-and-validation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) browser\marketplace.spec.cjs:94:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal 
+
+    [31mTest timeout of 90000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('.milestone').filter({ has: locator('.milestone-head strong').filter({ hasText: 'Milestone #0' }) }).getByRole('button', { name: 'Approve', exact: true })[22m
+
+
+      112 |   await role(page, 0);
+      113 |   for (const i of [0, 2]) {
+    > 114 |     await milestone(page, i).getByRole('button', { name: 'Approve', exact: true }).click();
+          |                                                                                    ^
+      115 |     await expect(page.locator('.status')).toContainText('confirmed');
+      116 |     await expect(milestone(page, i).locator('.badge').first()).toHaveText('Settled');
+      117 |   }
+        at C:\Users\Zimeng Tang\COURSE_IN_NTU\SC6106\6106project\qa\browser\marketplace.spec.cjs:114:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\marketplace-M5-UI-06-real--fb495-dence-ruling-and-withdrawal\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\marketplace-M5-UI-06-real--fb495-dence-ruling-and-withdrawal\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\marketplace-M5-UI-06-real--fb495-dence-ruling-and-withdrawal\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\marketplace-M5-UI-06-real--fb495-dence-ruling-and-withdrawal\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    browser\marketplace.spec.cjs:76:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation 
+    browser\marketplace.spec.cjs:94:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal 
+  4 passed (2.0m)
