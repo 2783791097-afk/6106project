@@ -2,6 +2,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
+const { spawnSync } = require('node:child_process');
+const os = require('node:os');
 const { Pool } = require('pg');
 const { root, write, waitFor, child, stop } = require('./lib.cjs');
 process.env.HARDHAT_CONFIG = path.join(root, 'contracts/hardhat.config.js');
@@ -117,6 +119,8 @@ async function start() {
       await ctx.tx('fund', () => ctx.escrow.fund(id));
     };
     write('environment.json', { timestamp: new Date().toISOString(), node: process.version,
+      testedCommit: spawnSync('git', ['-c', `safe.directory=${root.replaceAll('\\', '/')}`, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim(),
+      os: `${os.type()} ${os.release()}`, cpu: os.cpus()[0].model, logicalCpus: os.cpus().length, memoryGiB: os.totalmem() / 2**30,
       hardhat: require(path.join(root, 'contracts/node_modules/hardhat/package.json')).version,
       postgres: (await ctx.db.query('SHOW server_version')).rows[0].server_version,
       network: 'local-hardhat', chainId: '31337', deployment: {

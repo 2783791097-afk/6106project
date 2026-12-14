@@ -8,9 +8,51 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install && npm test
+      - run: npm ci && npm run compile && npm test
         working-directory: contracts
-      - run: npm install && npm run build
+      - run: npm ci && npm run build
         working-directory: frontend
-      - run: npm install && node --check src/server.js
+      - run: npm ci && node --check src/server.js
         working-directory: backend
+  member5-system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: member5
+          POSTGRES_PASSWORD: local_member5_only
+          POSTGRES_DB: postgres
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U member5 -d postgres"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: contracts
+      - run: npm run compile
+        working-directory: contracts
+      - run: npm ci
+        working-directory: backend
+      - run: npm ci
+        working-directory: frontend
+      - run: npm ci
+        working-directory: qa
+      - run: npx playwright install --with-deps chromium
+        working-directory: qa
+      - run: npm test
+        working-directory: qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: member5-system-evidence
+          path: |
+            qa/results/latest/
+            qa/test-results/
+            qa/playwright-report/
+          retention-days: 14

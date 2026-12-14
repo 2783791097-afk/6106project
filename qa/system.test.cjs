@@ -176,12 +176,13 @@ check('M5-REC-01', 'database and RPC interruption recover without resending chai
 });
 
 check('M5-API-02', 'JSON body errors and oversized bodies are observable', async () => {
-  // Characterize current behavior without disguising the observed 503 as validation success.
   const malformed = await c.http('/api/orders/1/sync', 'POST', '{');
   const oversized = await c.http('/api/orders/1/sync', 'POST', { text: 'x'.repeat(17000) });
   write('api-body-observations.json', { malformed: malformed.status, oversized: oversized.status,
     expectedMalformed: 400, expectedOversized: 413 });
-  assert.equal(malformed.status, 503); assert.equal(oversized.status, 503);
+  assert.equal(malformed.status, 400); assert.equal(oversized.status, 413);
+  assert.equal(malformed.json.error, 'Invalid JSON body');
+  assert.equal(oversized.json.error, 'Request body too large');
   assert.equal((await c.http('/api/health')).status, 200);
 });
 
@@ -189,6 +190,11 @@ check('M5-PERF-01', 'controlled API concurrency exports measured distributions',
   const { benchmark } = require('./benchmark.cjs');
   const result = await benchmark(c.api);
   assert.ok(result.every(r => r.errors === 0));
+});
+
+check('M5-PERF-02', 'retrieval scales across bounded SQL fixture sizes', async () => {
+  const rows = await require('./scalability.cjs').scalability(c);
+  assert.ok(rows.every(r => r.errors === 0));
 });
 
 check('M5-UI-01', 'browser suite against real local contracts and production frontend', async () => {
