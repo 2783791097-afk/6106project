@@ -15,7 +15,8 @@ jobs:
       - run: npm ci && node --check src/server.js
         working-directory: backend
   member5-system:
-    runs-on: ubuntu-latest
+    # Match the platforms supported by the locked Playwright browser package.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     services:
       postgres:

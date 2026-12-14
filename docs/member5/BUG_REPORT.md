@@ -43,3 +43,13 @@ access. Retrying outside the sandbox succeeded. Docker was installed under the
 user profile rather than Program Files. Git identity was initially absent. These
 are environment issues, not application failures. No production funds, shared
 databases, main-branch changes, fabricated hashes or invented feedback were used.
+
+## M5-CI01: floating runner exceeds locked browser support
+
+The first hosted run 49229913440 at cd66ba5 selected Ubuntu 26.04 for
+`ubuntu-latest`. Playwright 1.58.2 explicitly rejected that platform during
+browser installation, so system tests were skipped on that run, not passed.
+The existing contract job passed its contract step. Pin the new system job to
+Ubuntu 24.04, which is supported by the locked package. This affects CI setup
+only; Windows local test results remain unchanged. Hosted retest status is
+reported separately from local evidence in the delivery summary.
