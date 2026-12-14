@@ -7,7 +7,8 @@
     "test:browser": "playwright test",
     "benchmark": "node benchmark.cjs",
     "baseline": "node baseline.cjs",
-    "slides": "node presentation.cjs"
+    "slides": "node presentation.cjs",
+    "report": "node report.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",

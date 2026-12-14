@@ -1,5 +1,43 @@
 # TrustMilestone acceptance tests
 
+## Member 5 executable verification
+
+The coverage labels below preserve the team's earlier acceptance record. They
+are historical observations, not results newly produced by Member 5. Current
+Member 5 evidence, execution dates and limitations are in
+[member5/TEST_REPORT.md](member5/TEST_REPORT.md). Use
+[the executable QA guide](../qa/README.md) to reproduce the checks.
+
+Member 5 adds a system boundary around the unchanged Solidity unit suite:
+confirmed Hardhat EVM state, the production Express HTTP server, an isolated
+PostgreSQL 16 database, and the production React UI in Chromium. The API has no
+authentication, so authorization tests target on-chain caller permissions.
+Browser transactions use an injected EIP-1193 adapter forwarding to real local
+Hardhat accounts. Wallet rejection and wrong-network responses are simulated.
+Real MetaMask extension acceptance remains a separate manual gate.
+
+Entry criteria: locked package installs, compiled artifacts, Chromium installed,
+and dedicated loopback PostgreSQL administrator access. Each run creates and
+removes only a uniquely named `member5_qa_*` database. Exit criteria: all new
+executable checks pass, financial fields match chain and SQL exactly, all
+failures have a disposition, and manual gates retain an explicit Pending label.
+CI uses a disposable PostgreSQL service and uploads logs even after failure.
+
+Functional and integration checks follow E01-E08 below and compare snapshots
+after each transition. Security checks reject wrong callers and duplicate
+settlement, ignore fabricated financial JSON, and test parser limits. Database
+checks cover constraints, rollback, exact uint256 values, concurrency, namespaces,
+restart and outage recovery. Browser checks cover role changes, validation,
+transactions and retry feedback. Performance uses bounded closed-loop workers,
+raw JSON/CSV samples and receipt gas. Usability uses the unexecuted role scenarios
+and questionnaire in [member5/USER_TESTING.md](member5/USER_TESTING.md).
+
+Test identifiers, explicit oracles and acceptance criteria are in
+[member5/TEST_CASES.md](member5/TEST_CASES.md) and
+[member5/REQUIREMENTS_TRACEABILITY.md](member5/REQUIREMENTS_TRACEABILITY.md).
+Public network behavior, reorganization handling, real user studies, full WCAG
+conformance and production load capacity are outside these local measurements.
+
 Use the [local setup](../README.md) and [contract interface](../contracts/INTERFACE.md). Run the main scenario on a fresh local chain with separate employer, freelancer, primary and backup accounts. Use an isolated PostgreSQL database for fault injection. Never interrupt a shared service.
 
 **Coverage key** — Local means executed directly with Hardhat, ethers v6, the Express API and PostgreSQL 16 as applicable. Contract means covered by the Hardhat suite only. Pending means the stated check has not been performed. Local checks used a disposable database and direct HTTP requests. Browser, MetaMask and public-network behavior require separate verification.
