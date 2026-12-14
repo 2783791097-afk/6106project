@@ -15,7 +15,7 @@ async function scalability(c) {
           FROM milestones CROSS JOIN generate_series(1,$1::int) AS n WHERE order_id='1'`, [added]);
       }
       const indexedOrders = Number((await c.db.query('SELECT count(*) FROM orders')).rows[0].count);
-      for (let i=0;i<5;i++) await c.http('/api/orders');
+      for (let i=0;i<5;i++) assert.equal((await c.http('/api/orders')).status,200);
       let next = 0; const times = []; let errors = 0; const start = performance.now();
       await Promise.all(Array.from({ length: 4 }, async () => {
         while (next < 40) {
@@ -29,7 +29,7 @@ async function scalability(c) {
       const elapsedMs = performance.now() - start; times.sort((a,b)=>a-b);
       rows.push({ addedSqlFixtures: added, indexedOrders, requests: 40, concurrency: 4,
         returnedOrders: Math.min(indexedOrders,100), p50Ms: times[19], p95Ms: times[37], p99Ms: times[39],
-        throughputRps: 40000/elapsedMs, errors });
+        throughputRps: 40000/elapsedMs, elapsedMs, errors });
     } finally { await c.db.query("DELETE FROM orders WHERE id::numeric BETWEEN 200001 AND 201000"); }
   }
   write('retrieval-scalability.json', { fixtureType: 'SQL-only clones with milestones, not additional confirmed blockchain orders', rows, samples });

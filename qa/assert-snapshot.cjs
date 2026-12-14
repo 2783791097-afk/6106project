@@ -16,11 +16,19 @@ async function snapshot(c, id) {
   assert.equal(milestones.length, ms.length);
   const fields = { amount: 'amount', due_at: 'dueAt', delivery_hash: 'deliveryHash', review_end: 'reviewEnd',
     to_freelancer: 'toFreelancer', to_employer: 'toEmployer', status: 'status' };
-  const sqlOrder = (await c.db.query('SELECT * FROM orders WHERE id=$1', [String(id)])).rows[0];
+  const key = ['31337', c.escrow.target, String(id)];
+  const orders = (await c.db.query('SELECT * FROM orders WHERE chain_id=$1 AND contract_address=$2 AND id=$3', key)).rows;
+  assert.equal(orders.length,1);
+  const sqlOrder = orders[0];
   for (const [key, value] of Object.entries(mapped)) assert.equal(sqlOrder[key], value, `SQL order.${key}`);
-  const sqlMs = (await c.db.query('SELECT * FROM milestones WHERE order_id=$1 ORDER BY idx', [String(id)])).rows;
+  const sqlMs = (await c.db.query('SELECT * FROM milestones WHERE chain_id=$1 AND contract_address=$2 AND order_id=$3 ORDER BY idx', key)).rows;
+  assert.equal(sqlMs.length, ms.length);
   for (let i = 0; i < ms.length; i++) {
     assert.equal(milestones[i].idx, i);
+    assert.equal(sqlMs[i].idx,i);
+    for(const row of [milestones[i],sqlMs[i]]) {
+      assert.equal(row.chain_id,key[0]); assert.equal(row.contract_address,key[1]); assert.equal(row.order_id,key[2]);
+    }
     for (const [db, chain] of Object.entries(fields)) {
       const expected = db === 'status' ? Number(ms[i][chain]) : String(ms[i][chain]);
       assert.equal(milestones[i][db], expected, `milestones[${i}].${db}`);

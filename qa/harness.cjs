@@ -7,6 +7,8 @@ const os = require('node:os');
 const { Pool } = require('pg');
 const { root, write, waitFor, child, stop } = require('./lib.cjs');
 process.env.HARDHAT_CONFIG = path.join(root, 'contracts/hardhat.config.js');
+// Never inherit a public deployment network or its configured signer.
+process.env.HARDHAT_NETWORK = 'hardhat';
 const hre = createRequire(path.join(root, 'contracts/package.json'))('hardhat');
 const listen = server => new Promise((resolve, reject) => {
   server.once('error', reject);
@@ -20,17 +22,24 @@ async function start() {
   if (!/^member5_qa_[0-9]+_[0-9]+$/.test(name)) throw Error('Unsafe test database name');
   const ctx = { name, hre, rpcDown: false, receipts: [], children: [], admin: new Pool({ connectionString: adminUrl.href, connectionTimeoutMillis: 3000 }) };
   ctx.close = async () => {
-    for (const p of ctx.children) await stop(p);
-    if (ctx.rpc) await new Promise(r => ctx.rpc.close(r));
-    if (ctx.db) await ctx.db.end();
+    const errors = [];
+    const attempt = async fn => { try { await fn(); } catch(e) { errors.push(e.message); } };
+    for (const p of ctx.children) await attempt(()=>stop(p));
+    if (ctx.rpc) await attempt(()=>new Promise(r => { ctx.rpc.close(r); ctx.rpc.closeAllConnections(); }));
+    if (ctx.db) await attempt(()=>ctx.db.end());
     // Only the database this invocation created is ever dropped.
     if (ctx.created) {
-      await ctx.admin.query(`ALTER DATABASE "${name}" ALLOW_CONNECTIONS true`);
-      await ctx.admin.query('SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=$1', [name]);
-      await ctx.admin.query(`DROP DATABASE "${name}"`);
+      await attempt(()=>ctx.admin.query(`ALTER DATABASE "${name}" ALLOW_CONNECTIONS true`));
+      await attempt(()=>ctx.admin.query('SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=$1', [name]));
+      await attempt(()=>ctx.admin.query(`DROP DATABASE "${name}"`));
     }
-    await ctx.admin.end();
+    await attempt(()=>ctx.admin.end());
+    const runtime = path.join(__dirname,'runtime.json');
+    if(fs.existsSync(runtime) && JSON.parse(fs.readFileSync(runtime,'utf8')).rpc===ctx.rpcUrl) fs.unlinkSync(runtime);
     write('transactions.json', ctx.receipts);
+    write('cleanup.json', { runId:process.env.QA_RUN_ID, database:name, removed:ctx.created && errors.length===0,
+      ownedChildrenStopped:ctx.children.every(p=>p.exitCode!==null || p.signalCode), errors });
+    if(errors.length) throw Error('QA cleanup failed: '+errors.join('; '));
   };
   try {
     await ctx.admin.query(`CREATE DATABASE "${name}"`);
@@ -58,14 +67,19 @@ async function start() {
     });
     ctx.rpcUrl = `http://127.0.0.1:${await listen(ctx.rpc)}`;
     const { ethers } = hre;
+    if(hre.network.name!=='hardhat' || (await ethers.provider.getNetwork()).chainId!==31337n) throw Error('Local Hardhat network required');
     ctx.accounts = await ethers.getSigners();
     [ctx.employer, ctx.freelancer, ctx.primary, ctx.backup, ctx.other] = ctx.accounts;
     ctx.tx = async (label, factory) => {
       const start = performance.now();
       const tx = await factory(); const r = await tx.wait();
+      const confirmationMs = performance.now() - start;
       if (r.status !== 1) throw Error('Unsuccessful receipt: ' + label);
+      const reread = await ethers.provider.getTransactionReceipt(tx.hash);
+      if(reread.status!==1 || reread.gasUsed!==r.gasUsed || reread.blockHash!==r.blockHash) throw Error('Receipt verification failed');
       ctx.receipts.push({ label, network: 'local-hardhat', chainId: '31337', hash: tx.hash,
-        blockNumber: r.blockNumber, gasUsed: r.gasUsed.toString(), confirmationMs: performance.now() - start });
+        blockNumber: r.blockNumber, gasUsed: r.gasUsed.toString(), confirmationMs, receipt:r.toJSON(),
+        blockTimestamp:(await ethers.provider.getBlock(r.blockNumber)).timestamp, independentlyReread:true });
       return r;
     };
     async function deploy(name, args = []) {
@@ -73,7 +87,8 @@ async function start() {
       await contract.waitForDeployment();
       const receipt = await contract.deploymentTransaction().wait();
       ctx.receipts.push({ label: 'deploy.' + name, network: 'local-hardhat', chainId: '31337',
-        hash: receipt.hash, blockNumber: receipt.blockNumber, gasUsed: receipt.gasUsed.toString() });
+        hash: receipt.hash, blockNumber: receipt.blockNumber, gasUsed: receipt.gasUsed.toString(),
+        receipt:receipt.toJSON(), blockTimestamp:(await ethers.provider.getBlock(receipt.blockNumber)).timestamp });
       return contract;
     }
     ctx.token = await deploy('MockUSDC');
@@ -91,7 +106,7 @@ async function start() {
       const p = child(['backend/src/server.js'], { env: { ...ctx.env, PORT: String(ctx.port), ...override } });
       ctx.children.push(p);
       p.stdout.resume(); p.stderr.resume(); // no configuration or secret dumps
-      await waitFor(async () => { const r = await fetch(ctx.api + '/api/health'); return r.status === (override.TOKEN_ADDRESS ? 503 : 200); });
+      await waitFor(async () => { const r = await fetch(ctx.api + '/api/health',{signal:AbortSignal.timeout(3000)}); return r.status === (override.TOKEN_ADDRESS ? 503 : 200); });
       return p;
     };
     ctx.backend = await ctx.startBackend();

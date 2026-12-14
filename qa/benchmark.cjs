@@ -1,5 +1,14 @@
 const { write } = require('./lib.cjs');
 const percentile = (sorted, p) => sorted[Math.max(0, Math.ceil(sorted.length * p) - 1)];
+async function sample(url) {
+  const begin = performance.now(); let status = 0; let error;
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    await response.arrayBuffer(); // A header-only 200 is not a completed successful response.
+    status = response.status;
+  } catch (e) { error = e.name; }
+  return { status, latencyMs:performance.now()-begin, ...(error ? { error } : {}) };
+}
 async function benchmark(api) {
   const target = new URL(api);
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(target.hostname)) throw Error('Benchmark requires loopback API');
@@ -8,17 +17,17 @@ async function benchmark(api) {
   const rows = []; const samples = [];
   for (const route of ['/api/health', '/api/orders', '/api/orders/1']) {
     for (const concurrency of [1, 4, 8]) {
-      for (let i=0;i<5;i++) await (await fetch(api + route)).arrayBuffer();
+      for (let i=0;i<5;i++) {
+        const warmup = await sample(api + route);
+        if (warmup.status !== 200) throw Error(`Benchmark warmup failed for ${route}: ${warmup.status}`);
+      }
       let next = 0; let errors = 0; const times = [];
       const start = performance.now();
       await Promise.all(Array.from({ length: concurrency }, async () => {
         while (next < n) {
-          const index = next++; const begin = performance.now(); let status = 0;
-          try { const r = await fetch(api + route, { signal: AbortSignal.timeout(15000) }); status = r.status; await r.arrayBuffer(); }
-          catch { /* included as failed request */ }
-          const ms = performance.now() - begin;
-          if (status !== 200) errors++;
-          times.push(ms); samples.push({ route, concurrency, index, status, latencyMs: ms });
+          const index = next++; const measured = await sample(api + route);
+          if (measured.status !== 200) errors++;
+          times.push(measured.latencyMs); samples.push({ route, concurrency, index, ...measured });
         }
       }));
       const elapsedMs = performance.now() - start; times.sort((a,b) => a-b);
@@ -35,4 +44,4 @@ async function benchmark(api) {
   return rows;
 }
 if (require.main === module) benchmark(process.env.QA_API_URL || 'http://127.0.0.1:4000').catch(e => { console.error(e.message); process.exitCode=1; });
-module.exports = { benchmark };
+module.exports = { benchmark, sample, percentile };

@@ -8,11 +8,16 @@
     "benchmark": "node benchmark.cjs",
     "baseline": "node baseline.cjs",
     "slides": "node presentation.cjs",
-    "report": "node report.cjs"
+    "report": "node report.cjs",
+    "test:tooling": "node --test --test-reporter=spec tooling.test.cjs",
+    "pptx": "node pptx.cjs",
+    "acceptance": "node acceptance.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
     "ethers": "6.16.0",
-    "pg": "8.16.3"
+    "jszip": "3.10.1",
+    "pg": "8.16.3",
+    "pptxgenjs": "4.0.1"
   }
 }

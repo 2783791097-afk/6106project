@@ -13,7 +13,7 @@ const check = (id, title, fn) => test(`${id} ${title}`, { timeout: 180000 }, asy
   catch (e) { results.push({ id, title, status: 'failed', error: e.message }); throw e; }
 });
 before(async () => { c = await start(); }, { timeout: 60000 });
-after(async () => { write('system-results.json', results); if (c) await c.close(); });
+after(async () => { try { if(c) await c.close(); } finally { write('system-results.json',results); } });
 
 check('M5-API-01', 'health, schema reapplication, malformed IDs and missing resources', async () => {
   assert.deepEqual((await c.http('/api/health')).json, { status: 'ok' });
@@ -85,17 +85,27 @@ check('M5-SYS-02', 'deadline and backup transitions project correctly; concurren
   for (const i of [0, 1]) await c.tx('raiseDispute', () => c.escrow.raiseDispute(id, i, ethers.id('reason')));
   await c.tx('rule.primary', () => c.dr.connect(c.primary).rule(id, 0, u(10), 0));
   assert.equal((await c.dr.getCase(id, 1)).status, 1n); await snapshot(c, id);
+  const reviewEnd=(await c.escrow.getMilestone(id,2)).reviewEnd;
+  await network.provider.send('evm_setNextBlockTimestamp',[Number(reviewEnd)]);
+  const reviewReceipt=await c.tx('claimReviewTimeout',()=>w.claimReviewTimeout(id,2));
+  assert.equal((await ethers.provider.getBlock(reviewReceipt.blockNumber)).timestamp,Number(reviewEnd)); await snapshot(c,id);
   const switchAt = (await c.dr.getCase(id, 1)).switchAt;
+  const beforeSwitch = await network.provider.send('evm_snapshot');
   await network.provider.send('evm_setNextBlockTimestamp', [Number(switchAt)]);
   await network.provider.send('evm_mine');
-  await assert.rejects(c.dr.connect(c.primary).rule(id, 1, u(20), 0), /Unauthorized/);
-  await c.tx('rule.backup', () => c.dr.connect(c.backup).rule(id, 1, u(12), u(8))); await snapshot(c, id);
-  // Review has expired at this block; freelancer may settle item 2.
-  await c.tx('claimReviewTimeout', () => w.claimReviewTimeout(id, 2)); await snapshot(c, id);
+  await assert.rejects(c.dr.connect(c.primary).rule.staticCall(id, 1, u(20), 0), /Unauthorized/);
+  await network.provider.send('evm_revert',[beforeSwitch]);
+  await network.provider.send('evm_setNextBlockTimestamp',[Number(switchAt)]);
+  const backupReceipt = await c.tx('rule.backup', () => c.dr.connect(c.backup).rule(id, 1, u(12), u(8)));
+  assert.equal((await ethers.provider.getBlock(backupReceipt.blockNumber)).timestamp,Number(switchAt)); await snapshot(c, id);
+  const beforeDue = await network.provider.send('evm_snapshot');
   await network.provider.send('evm_setNextBlockTimestamp', [Number(order.input.milestones[3].dueAt)]);
   await network.provider.send('evm_mine');
-  await assert.rejects(w.submit(id, 3, ethers.id('late')), /DeadlinePassed/);
-  await c.tx('refundOverdue', () => c.escrow.refundOverdue(id, 3));
+  await assert.rejects(w.submit.staticCall(id, 3, ethers.id('late')), /DeadlinePassed/);
+  await network.provider.send('evm_revert',[beforeDue]);
+  await network.provider.send('evm_setNextBlockTimestamp',[Number(order.input.milestones[3].dueAt)]);
+  const refundReceipt = await c.tx('refundOverdue', () => c.escrow.refundOverdue(id, 3));
+  assert.equal((await ethers.provider.getBlock(refundReceipt.blockNumber)).timestamp,Number(order.input.milestones[3].dueAt));
   assert.equal((await snapshot(c, id)).order.status, 2);
 });
 
@@ -112,6 +122,8 @@ check('M5-DB-01', 'idempotent and concurrent sync, exact uint256, foreign keys a
     assert.equal(r.json.data.order.total_amount, String(max));
     assert.equal(r.json.data.order.created_at, initial.order.created_at);
     assert.equal(r.json.data.milestones.length, 2);
+    const financial = value => JSON.parse(JSON.stringify(value, (key,v)=>key==='updated_at'?undefined:v));
+    assert.deepEqual(financial(r.json.data),financial(initial));
   }
   assert.equal((await c.db.query('SELECT * FROM orders WHERE id=$1', [String(id)])).rowCount, 1);
   assert.equal((await c.db.query('SELECT * FROM milestones WHERE order_id=$1', [String(id)])).rowCount, 2);
@@ -152,6 +164,15 @@ check('M5-DB-02', 'list limit and deployment namespace exclude foreign-chain fix
   assert.equal((await c.http('/api/orders/999999')).status, 404);
   assert.equal((await c.http('/api/orders/888888')).status, 404);
   await c.db.query("DELETE FROM orders WHERE id::numeric >= 100000");
+  for(const [chain,address] of [['999',c.escrow.target],['31337',c.other.address]]) {
+    await c.db.query(`INSERT INTO orders SELECT $2,$3,id, employer_address,freelancer_address,
+      primary_arbitrator,backup_arbitrator,terms_hash,review_window,arbitration_window,total_amount+1,
+      milestone_count,settled_count,status,employer_claimable,freelancer_claimable,now(),now()
+      FROM orders WHERE id=$1 AND chain_id='31337' AND contract_address=$4`,[source,chain,address,c.escrow.target]);
+  }
+  assert.equal((await c.db.query('SELECT * FROM orders WHERE id=$1',[source])).rowCount,3);
+  await snapshot(c,source);
+  await c.db.query('DELETE FROM orders WHERE id=$1 AND (chain_id<>$2 OR contract_address<>$3)',[source,'31337',c.escrow.target]);
 });
 
 check('M5-REC-01', 'database and RPC interruption recover without resending chain transactions', async () => {
@@ -188,6 +209,10 @@ check('M5-API-02', 'JSON body errors and oversized bodies are observable', async
   assert.equal(malformed.status, 400); assert.equal(oversized.status, 413);
   assert.equal(malformed.json.error, 'Invalid JSON body');
   assert.equal(oversized.json.error, 'Request body too large');
+  const exact=JSON.stringify({pad:'x'.repeat(16384-JSON.stringify({pad:''}).length)});
+  assert.equal(Buffer.byteLength(exact),16384);
+  assert.equal((await c.http('/api/orders/1/sync','POST',exact)).status,200);
+  assert.equal((await c.http('/api/orders/1/sync','POST',exact+' ')).status,413);
   assert.equal((await c.http('/api/health')).status, 200);
 });
 
@@ -195,6 +220,25 @@ check('M5-PERF-01', 'controlled API concurrency exports measured distributions',
   const { benchmark } = require('./benchmark.cjs');
   const result = await benchmark(c.api);
   assert.ok(result.every(r => r.errors === 0));
+});
+
+check('M5-SEC-01', 'wrong roles and direct callbacks preserve the complete indexed financial snapshot', async()=>{
+  const order=await c.newOrder([5]); const {id}=order; const h=c.hre.ethers.id('unauthorized attempt');
+  const financial=value=>JSON.parse(JSON.stringify(value,(key,v)=>key==='updated_at'?undefined:v));
+  let before=await snapshot(c,id);
+  await assert.rejects(c.escrow.connect(c.other).fund(id),/Unauthorized/);
+  assert.deepEqual(financial(await snapshot(c,id)),financial(before));
+  await c.fund(order); await c.tx('submit',()=>c.escrow.connect(c.freelancer).submit(id,0,h));
+  before=await snapshot(c,id);
+  for(const send of [()=>c.escrow.connect(c.other).approveMilestone(id,0),()=>c.escrow.connect(c.other).raiseDispute(id,0,h),
+    ()=>c.escrow.connect(c.other).withdraw(id),()=>c.escrow.connect(c.other).resolve(id,0,5000000,0)]) {
+    await assert.rejects(send(),/Unauthorized/);
+    assert.deepEqual(financial(await snapshot(c,id)),financial(before));
+  }
+  await c.tx('raiseDispute',()=>c.escrow.raiseDispute(id,0,h)); before=await snapshot(c,id);
+  await assert.rejects(c.dr.connect(c.other).addEvidence(id,0,h),/Unauthorized/);
+  await assert.rejects(c.dr.connect(c.other).rule(id,0,5000000,0),/Unauthorized/);
+  assert.deepEqual(financial(await snapshot(c,id)),financial(before));
 });
 
 check('M5-PERF-02', 'retrieval scales across bounded SQL fixture sizes', async () => {
@@ -212,6 +256,7 @@ check('M5-UI-01', 'browser suite against real local contracts and production fro
   fs.writeFileSync(path.join(__dirname, 'runtime.json'), JSON.stringify({ api: c.api, rpc: c.rpcUrl,
     accounts: c.accounts.slice(0,5).map(a => a.address), token: c.token.target, escrow: c.escrow.target, dispute: c.dr.target }));
   const p = child(['node_modules/@playwright/test/cli.js', 'test'], { cwd: __dirname });
+  c.children.push(p);
   let log = ''; p.stdout.on('data', b => { log += b; process.stdout.write(b); }); p.stderr.on('data', b => { log += b; });
   const code = await new Promise(r => p.once('exit', r)); write('browser.log', log);
   assert.equal(code, 0, log);

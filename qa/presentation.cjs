@@ -2,11 +2,18 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { root } = require('./lib.cjs');
-const dir = path.join(root, 'docs/member5');
-const evidence = path.join(__dirname,'results/recorded');
+const dir = path.resolve(root,process.env.QA_PRESENTATION_DIR || 'docs/member5');
+const evidence = path.resolve(root,process.env.QA_PRESENTATION_EVIDENCE_DIR || 'qa/results/recorded');
+if(!dir.startsWith(root+path.sep))throw Error('Presentation output must be inside the repository');
+fs.mkdirSync(dir,{recursive:true});
 const read = name => JSON.parse(fs.readFileSync(path.join(evidence,name),'utf8'));
 const env = read('environment.json'); const system = read('system-results.json');
 const browser = read('playwright.json'); const api = read('api-benchmark.json');
+const baseline=read('baseline.json');
+const contractLog=fs.readFileSync(path.join(evidence,'existing-contract-tests.log'),'utf8');
+const contractPassed=Number(contractLog.match(/(\d+)\s+passing/)?.[1]||0);
+const compiled=baseline.results.find(r=>r.name==='compile')?.compiledFiles || Number(fs.readFileSync(path.join(evidence,'compile.log'),'utf8').match(/Compiled (\d+) Solidity files/)?.[1]||0);
+if(!contractPassed || !compiled || baseline.results.some(r=>r.exitCode!==0) || !system.length || system.some(r=>r.status!=='passed') || browser.stats.unexpected || browser.stats.skipped)throw Error('Presentation evidence is incomplete or failed');
 const gas = read('gas-summary.json'); const scaling = read('retrieval-scalability.json');
 const orderPerf = api.rows.filter(r=>r.route==='/api/orders');
 const table = (headers,rows) => ({ headers, rows });
@@ -55,9 +62,9 @@ const slides = [
     sources: ['qa/harness.cjs, qa/assert-snapshot.cjs, qa/browser/marketplace.spec.cjs'] },
   { title: 'Verified local test results',
     table: table(['Evidence', 'Executed result'], [
-      ['Existing team contract tests', '57 passed'], ['Solidity compilation', '20 files, version 0.8.24'],
+      ['Existing team contract tests', `${contractPassed} passed`], ['Solidity compilation', `${compiled} files, version 0.8.24`],
       ['Member 5 system checks', `${system.filter(r=>r.status==='passed').length}/${system.length} passed`],
-      ['Browser scenarios', `${browser.stats.expected}/6 passed`],
+      ['Browser scenarios', `${browser.stats.expected} passed`],
       ['Client JSON errors', '400 invalid JSON, 413 oversized body'] ]),
     notes: ['Do not count the browser aggregate twice. The original parser returned 503. The defect reproduction remains archived alongside the corrected regression result.'],
     sources: ['docs/member5/TEST_REPORT.md and qa/results/recorded/source-manifest.json'] },
@@ -88,8 +95,11 @@ const slides = [
     notes: ['Close by distinguishing the verified local mechanism from production readiness. The 10-minute live script supplies fallback steps when a dependency is unavailable.'],
     sources: ['docs/member5/BUG_REPORT.md, USER_TESTING.md and DEMO_SCRIPT.md'] }
 ];
+const evidenceRef=path.relative(root,evidence).replaceAll('\\','/');
+for(const slide of slides)slide.sources=slide.sources.map(source=>source.replaceAll('qa/results/recorded',evidenceRef).replace('recorded transactions.json',evidenceRef+'/transactions.json')
+  .replace('docs/member5/TEST_REPORT.md',evidenceRef+'/reports/TEST_REPORT.md'));
 const deck = { title:'TrustMilestone', date: env.timestamp.slice(0,10), sourceCommit: read('source-manifest.json').testedCommit,
-  aspectRatio:'16:9', font:'Arial', slides };
+  evidenceDirectory:evidenceRef, aspectRatio:'16:9', font:'Arial', slides };
 fs.writeFileSync(path.join(dir,'slides.json'),JSON.stringify(deck,null,2)+'\n');
 const md = '# Complete English presentation content\n\n'+slides.map((s,i)=>`## Slide ${i+1}: ${s.title}\n\n${s.subtitle||''}\n\n${(s.lines||[]).map(l=>'- '+l).join('\n')}\n\n${s.diagram?'Architecture nodes: '+s.diagram.join(', '):''}\n\n${s.table?'| '+s.table.headers.join(' | ')+' |\n| '+s.table.headers.map(()=>'---').join(' | ')+' |\n'+s.table.rows.map(r=>'| '+r.join(' | ')+' |').join('\n'):''}\n\nSpeaker notes: ${s.notes.join(' ')}\n\nSources: ${s.sources.join('; ')}\n`).join('\n');
 fs.writeFileSync(path.join(dir,'PRESENTATION.md'),md);

@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
+const {output}=require('../lib.cjs');
+const {ethers}=require('ethers');
 const runtime = JSON.parse(fs.readFileSync(path.join(__dirname, '../runtime.json')));
 
 async function wallet(page, mode = 'chain') {
@@ -59,7 +61,7 @@ test('M5-UI-02 application loads without wallet and has accessible form labels',
   await expect(page.getByLabel('Order ID', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Create, approve & fund' })).toBeDisabled();
   expect(errors).toEqual([]);
-  await page.screenshot({ path: 'results/latest/application.png', fullPage: true });
+  await page.screenshot({ path: path.join(output,'application.png'), fullPage: true });
 });
 
 test('M5-UI-03 simulated unsupported network prevents connection', async ({ page }) => {
@@ -131,6 +133,9 @@ test('M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and 
   await disputed.getByLabel('To employer (USDC)', { exact: true }).fill('150');
   await disputed.getByRole('button', { name: 'Rule', exact: true }).click();
   await expect(page.locator('.status')).toContainText('Rule on milestone #1: confirmed');
+  const provider=new ethers.JsonRpcProvider(runtime.rpc,undefined,{cacheTimeout:-1});
+  const token=new ethers.Contract(runtime.token,['function balanceOf(address) view returns(uint256)'],provider);
+  const beforeF=await token.balanceOf(runtime.accounts[1]); const beforeE=await token.balanceOf(runtime.accounts[0]);
   await role(page, 1);
   await manage(page).getByRole('button', { name: 'Withdraw 850 USDC', exact: true }).click();
   await expect(page.locator('.status')).toContainText('confirmed');
@@ -140,8 +145,12 @@ test('M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and 
   await expect(manage(page)).toContainText('fully paid out');
   const response = await fetch(`${runtime.api}/api/orders/${id}`); const { data } = await response.json();
   expect(data.order.status).toBe(2); expect(data.order.freelancer_claimable).toBe('0');
+  expect(data.order.employer_claimable).toBe('0');
+  expect(await token.balanceOf(runtime.accounts[1])-beforeF).toBe(850000000n);
+  expect(await token.balanceOf(runtime.accounts[0])-beforeE).toBe(150000000n);
+  provider.destroy();
   expect(data.milestones.map(m => m.status)).toEqual([4,4,4]);
-  await page.screenshot({ path: 'results/latest/browser-settlement.png', fullPage: true });
+  await page.screenshot({ path: path.join(output,'browser-settlement.png'), fullPage: true });
 });
 
 test('M5-UI-07 sync failure retries only indexing; rejected transaction leaves chain unchanged', async ({ page }) => {
@@ -165,9 +174,12 @@ test('M5-UI-07 sync failure retries only indexing; rejected transaction leaves c
   expect(await page.evaluate(() => window.walletTest.sentTransactions)).toBe(sends);
   expect((await (await fetch(`${runtime.api}/api/orders/${id}`)).json()).data.order.status).toBe(1);
   await page.evaluate(() => { window.walletTest.rejectTransaction = true; });
+  const rpc=new ethers.JsonRpcProvider(runtime.rpc,undefined,{cacheTimeout:-1});
+  const beforeNonce=await rpc.getTransactionCount(runtime.accounts[0]);
   await page.getByRole('button', { name: 'Claim 10,000 test USDC' }).click();
   await expect(page.locator('.status')).toContainText('Request rejected in the wallet');
   expect(await page.evaluate(() => window.walletTest.sentTransactions)).toBe(sends);
+  expect(await rpc.getTransactionCount(runtime.accounts[0])).toBe(beforeNonce); rpc.destroy();
   await page.getByLabel('Order ID', { exact: true }).fill('999999');
   await expect(page.getByRole('button', { name: 'Sync selected order', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Load', exact: true }).click();

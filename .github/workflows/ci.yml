@@ -46,6 +46,8 @@ jobs:
         working-directory: qa
       - run: npx playwright install --with-deps chromium
         working-directory: qa
+      - run: npm run test:tooling
+        working-directory: qa
       - run: npm test
         working-directory: qa
       - uses: actions/upload-artifact@v4

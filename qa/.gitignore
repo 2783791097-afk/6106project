@@ -3,3 +3,5 @@ runtime.json
 test-results/
 playwright-report/
 results/latest/
+results/audit/report-fault-probe/
+results/audit/.scratch/
