@@ -1,6 +1,6 @@
 # TrustMilestone · SC6106 Escrow Marketplace
 
-The employer deposits MockUSDC into Escrow once. Each milestone can settle independently by approval, timeout or a DisputeResolution (DR) ruling. Settlement creates a credit. Each party withdraws their own credit from Escrow. Use local or testnet funds only. See [docs/MERGE_NOTES.md](docs/MERGE_NOTES.md) for repository consolidation notes and active component manifest.
+The employer deposits MockUSDC into Escrow once. Each milestone can settle independently by approval, timeout or a DisputeResolution (DR) ruling. Settlement creates a credit. Each party withdraws their own credit from Escrow. Use local or testnet funds only. See [BRANCH_MERGE_NOTES.md](BRANCH_MERGE_NOTES.md) and [INTEGRATED_PROJECT_MANIFEST.md](INTEGRATED_PROJECT_MANIFEST.md) for repository consolidation notes and the active component manifest.
 
 ## Run locally
 
@@ -150,8 +150,24 @@ The [contract quickstart](contracts/INTEGRATION-QUICKSTART.md) lists these Ether
 - This is an unaudited, testnet-only coursework demo. Each order uses a single primary arbitrator and an optional backup. There is no appeal. An inactive authorized arbitrator can leave a dispute frozen. Timeouts need explicit transactions.
 - The backend has no authentication or rate limiting. Keep database credentials server-side and use the local Compose defaults only for development. The index has no background event replay or automatic reorg handling.
 - Run `npm test` in `contracts`, `node --check src/server.js` in `backend` and `npm run build` in `frontend` after installing dependencies. See [the test plan](docs/TEST_PLAN.md) for integration checks and coverage gaps.
-## Cloud deployment (Ethereum Sepolia)
 
-- **Deployment Blueprints**: `render.yaml` (Managed PostgreSQL 16 + Express API) and `frontend/vercel.json` (Vite SPA rewrites)
-- **Network**: Ethereum Sepolia (`chainId = 11155111`)
-- **Runbook**: See [docs/CLOUD_DEPLOYMENT.md](docs/CLOUD_DEPLOYMENT.md) for environment variable mapping and post-deployment verification.
+
+## Cloud deployment
+
+The repository includes `frontend/vercel.json` for Vite single-page routing and a root `render.yaml` Blueprint for the backend API. Follow `DEPLOYMENT_READY_GUIDE.md` for Supabase schema setup, Render and Vercel configuration, and post-deployment checks.
+
+Cloud deployment must use the same Sepolia chain ID and the same three contract
+addresses in the backend and frontend. Never expose backend credentials or
+private keys through `VITE_*` variables.
+
+## Testing and evidence
+
+- Contracts: `cd contracts && npm ci && npm run compile && npm test`
+- Backend syntax: `cd backend && npm ci && node --check src/server.js`
+- Frontend build: `cd frontend && npm install --no-package-lock && npm run build`
+- Frontend unit tests: `cd frontend && bun install --frozen-lockfile && bun test`
+- Full isolated Member 5 system QA: follow `qa/README.md`, then run `node qa/run.cjs`.
+
+The previous Member 5 browser evidence was collected against the earlier
+single-page UI. The merged branch uses the modular EscrowFlow frontend; its
+current browser smoke checks must be rerun before claiming the merged UI passed.

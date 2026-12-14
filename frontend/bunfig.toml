@@ -1,0 +1,3 @@
+# Enforce Bun runtime for `bun run dev|build|preview` without breaking Node 22 npm CI
+[run]
+bun = true

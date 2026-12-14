@@ -1,0 +1,18 @@
+{
+  "name": "member5-system-qa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node run.cjs",
+    "test:browser": "playwright test",
+    "benchmark": "node benchmark.cjs",
+    "baseline": "node baseline.cjs",
+    "slides": "node presentation.cjs",
+    "report": "node report.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "ethers": "6.16.0",
+    "pg": "8.16.3"
+  }
+}

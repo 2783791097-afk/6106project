@@ -75,3 +75,27 @@ Record measured metrics where applicable without inventing results:
 - API response time;
 - successful end-to-end scenario rate;
 - user task completion time and usability feedback.
+
+
+## Merged-branch frontend verification
+
+The modular EscrowFlow frontend imported from the Member 3 branch adds a Bun
+unit-test suite under `frontend/tests/`. Run:
+
+```bash
+cd frontend
+bun install --frozen-lockfile
+bun test
+npm install --no-package-lock
+npm run build
+```
+
+The merged QA browser suite is in `qa/browser/marketplace.spec.cjs` and checks
+the current landing page, wallet-free Demo Mode entry and Help guide navigation.
+Run the full isolated backend/database/browser harness with `node qa/run.cjs`
+from the repository root after following `qa/README.md`.
+
+The previously recorded six browser scenarios targeted the old single-page
+frontend and are historical baseline evidence only. They do not establish
+successful testing of the merged modular UI. Run the merged smoke tests and
+Bun suite on the final commit before reporting current frontend test results.

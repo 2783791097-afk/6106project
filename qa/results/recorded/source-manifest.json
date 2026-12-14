@@ -1,0 +1,115 @@
+{
+  "timestamp": "2026-12-14T06:41:25.591Z",
+  "testedCommit": "519001a30fbe4a24a52fad053a769da0885962a0",
+  "workingTree": "?? qa/results/recorded/\n",
+  "files": [
+    {
+      "path": "backend/src/server.js",
+      "sha256": "db6c3c0b49bb63849870160ce056ae4eb6f4c1f2b298884f460da5c2e540d6ae"
+    },
+    {
+      "path": "database/schema.sql",
+      "sha256": "abcb3df4f42dc86e9cd4b2cf5999232699a7be8d11dbfbcb1e6263da9607abdd"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "2fda463c7ff83cbdb49269584ca71cb7e27902e673bac74208ebda0f45b2531d"
+    },
+    {
+      "path": "contracts/hardhat.config.js",
+      "sha256": "8b37c17623a2f5f7c3c0fb44443c9154167fb6fdcc3d3fba498570a23734800d"
+    },
+    {
+      "path": "contracts/package-lock.json",
+      "sha256": "69437e06fafa84709ca48220ef1fa78922c1e1f8286aa7c086cf1f0ff5fd325a"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "sha256": "b8b8186c715117219b66bff44e1bae82168822b9f8fe0b83e61ab31897a0a0fc"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "7cb04051972ac0ed05fed45a6199d352c7fa812d6bc897fe16d3467ae14d0ea9"
+    },
+    {
+      "path": "qa/package-lock.json",
+      "sha256": "7182dd3c3bacb0ae0b13d46b545433c37174a0a0d2adf04818ac7b37a0375b1d"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "sha256": "0c04ef040f750017971b7ffc01f44198d1935b48735d28e1afaad6ddddf64bde"
+    },
+    {
+      "path": "frontend/src/contract.js",
+      "sha256": "b3986caf85c340d6b5eb4db3a28424a10b9cd8da994042958050152c54854cfb"
+    },
+    {
+      "path": "contracts/contracts/DisputeResolution.sol",
+      "sha256": "e2a22000a66547a2fe065335e392e0f68d11e8636d81ec04808e9d672c94ae9a"
+    },
+    {
+      "path": "contracts/contracts/Escrow.sol",
+      "sha256": "990920e40463f13c500bb2096856e4c6bfad731ca077a8b0ec7c8c257315de1a"
+    },
+    {
+      "path": "contracts/contracts/MockUSDC.sol",
+      "sha256": "b85879d23ec2c009f5e4d02ce4439bfe211b3453496d53c8afa32b6e48c03227"
+    },
+    {
+      "path": "contracts/contracts/interfaces/IEscrow.sol",
+      "sha256": "ed85bd1bb01713893bc79f556b445694c338c28c64ea2ea0c0a54add6cf68d7d"
+    },
+    {
+      "path": "contracts/contracts/interfaces/IDisputeResolution.sol",
+      "sha256": "c216625ab0149e913d1108f176efb937c0a1ba777762a17e3365f2f7fd5b7be5"
+    },
+    {
+      "path": "qa/assert-snapshot.cjs",
+      "sha256": "dffe6033c7a8ee6f9d113b55d6660a3ae060579592ceeb143d0dfbfa75331321"
+    },
+    {
+      "path": "qa/baseline.cjs",
+      "sha256": "4102d499f1a2601bd531903b4d13390a9c696d1cd8a4720d7e5fc7b123d1cffc"
+    },
+    {
+      "path": "qa/benchmark.cjs",
+      "sha256": "ffbfb800c14b3cb583be25ef2d28d574b2325a587153cf2dbf5a55fdefe0ae7e"
+    },
+    {
+      "path": "qa/harness.cjs",
+      "sha256": "373d460a8664c57d39e503aa9be7ac610969709ffe528d9ddeeba1748b44cec6"
+    },
+    {
+      "path": "qa/lib.cjs",
+      "sha256": "2f724e42d718c8b736437a0c1adbb1c8476ba6feb4f2edba10b9a66206f2a19a"
+    },
+    {
+      "path": "qa/playwright.config.cjs",
+      "sha256": "9b93b18790bb5c90f6d6e431348a7807a71d16ddc8fd126afe588c0740756be1"
+    },
+    {
+      "path": "qa/presentation.cjs",
+      "sha256": "fdf875b34f3184189c76b4618dd71cb6ca27026ee3d9bb994e1baa5ab7e4dbaf"
+    },
+    {
+      "path": "qa/report.cjs",
+      "sha256": "5c8deba301ee4e0a4fedbc2392bd4c41347feba544afa5295ece1b3df7e11316"
+    },
+    {
+      "path": "qa/run.cjs",
+      "sha256": "dc3a2c2e02ed210ce2e540e95341f5a47413fc1b190e095aaf7428ca8bcb9c0f"
+    },
+    {
+      "path": "qa/scalability.cjs",
+      "sha256": "15670fa05b3f209c0b85ea885df97352a974d8cf3d24906414bfb0f879adf5e0"
+    },
+    {
+      "path": "qa/system.test.cjs",
+      "sha256": "9ca274f8092ea247238162ebb1cd7742b6579922bb6787c34e8360afd5b7e308"
+    },
+    {
+      "path": "qa/browser/marketplace.spec.cjs",
+      "sha256": "316d058b0447fba1644926d818fdb1e1161551099579c7a48e4f4654fbd7d514"
+    }
+  ]
+}

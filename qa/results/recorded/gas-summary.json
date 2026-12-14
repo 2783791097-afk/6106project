@@ -1,0 +1,142 @@
+{
+  "network": "local-hardhat",
+  "chainId": "31337",
+  "transactions": [
+    {
+      "label": "deploy.MockUSDC",
+      "n": 1,
+      "minGas": 593648,
+      "medianGas": 593648,
+      "maxGas": 593648,
+      "medianConfirmationMs": null
+    },
+    {
+      "label": "deploy.Escrow",
+      "n": 1,
+      "minGas": 1890426,
+      "medianGas": 1890426,
+      "maxGas": 1890426,
+      "medianConfirmationMs": null
+    },
+    {
+      "label": "deploy.DisputeResolution",
+      "n": 1,
+      "minGas": 785792,
+      "medianGas": 785792,
+      "maxGas": 785792,
+      "medianConfirmationMs": null
+    },
+    {
+      "label": "bindResolver",
+      "n": 1,
+      "minGas": 51610,
+      "medianGas": 51610,
+      "maxGas": 51610,
+      "medianConfirmationMs": 3.907199999999648
+    },
+    {
+      "label": "createOrder",
+      "n": 4,
+      "minGas": 315458,
+      "medianGas": 417262,
+      "maxGas": 468176,
+      "medianConfirmationMs": 4.425700000001598
+    },
+    {
+      "label": "approveToken",
+      "n": 3,
+      "minGas": 46335,
+      "medianGas": 46335,
+      "maxGas": 46335,
+      "medianConfirmationMs": 3.0174000000006345
+    },
+    {
+      "label": "fund",
+      "n": 3,
+      "minGas": 100018,
+      "medianGas": 166474,
+      "maxGas": 191152,
+      "medianConfirmationMs": 2.3744000000006054
+    },
+    {
+      "label": "submit",
+      "n": 6,
+      "minGas": 92066,
+      "medianGas": 92078,
+      "maxGas": 92090,
+      "medianConfirmationMs": 2.469899999999143
+    },
+    {
+      "label": "approveMilestone",
+      "n": 2,
+      "minGas": 86714,
+      "medianGas": 120902,
+      "maxGas": 120902,
+      "medianConfirmationMs": 3.4169999999994616
+    },
+    {
+      "label": "raiseDispute",
+      "n": 3,
+      "minGas": 309702,
+      "medianGas": 309714,
+      "maxGas": 309714,
+      "medianConfirmationMs": 2.4059000000006563
+    },
+    {
+      "label": "addEvidence",
+      "n": 1,
+      "minGas": 56350,
+      "medianGas": 56350,
+      "maxGas": 56350,
+      "medianConfirmationMs": 2.246299999999792
+    },
+    {
+      "label": "rule.primary",
+      "n": 2,
+      "minGas": 166619,
+      "medianGas": 196370,
+      "maxGas": 196370,
+      "medianConfirmationMs": 3.806300000000192
+    },
+    {
+      "label": "withdraw.freelancer",
+      "n": 1,
+      "minGas": 63776,
+      "medianGas": 63776,
+      "maxGas": 63776,
+      "medianConfirmationMs": 2.4688999999998487
+    },
+    {
+      "label": "withdraw.employer",
+      "n": 1,
+      "minGas": 41712,
+      "medianGas": 41712,
+      "maxGas": 41712,
+      "medianConfirmationMs": 2.368100000000595
+    },
+    {
+      "label": "rule.backup",
+      "n": 1,
+      "minGas": 190133,
+      "medianGas": 190133,
+      "maxGas": 190133,
+      "medianConfirmationMs": 2.5968000000002576
+    },
+    {
+      "label": "claimReviewTimeout",
+      "n": 1,
+      "minGas": 86700,
+      "medianGas": 86700,
+      "maxGas": 86700,
+      "medianConfirmationMs": 3.6854999999995925
+    },
+    {
+      "label": "refundOverdue",
+      "n": 1,
+      "minGas": 90900,
+      "medianGas": 90900,
+      "maxGas": 90900,
+      "medianConfirmationMs": 2.4377000000004045
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "M5-API-01",
+    "title": "health, schema reapplication, malformed IDs and missing resources",
+    "status": "passed",
+    "elapsedMs": 690.2089999999998
+  },
+  {
+    "id": "M5-SYS-01",
+    "title": "fund, approve, dispute, evidence, split and withdrawals agree across API and SQL",
+    "status": "passed",
+    "elapsedMs": 3698.9330999999993
+  },
+  {
+    "id": "M5-SYS-02",
+    "title": "deadline and backup transitions project correctly; concurrent cases stay isolated",
+    "status": "passed",
+    "elapsedMs": 1398.2273000000005
+  },
+  {
+    "id": "M5-DB-01",
+    "title": "idempotent and concurrent sync, exact uint256, foreign keys and rollback",
+    "status": "passed",
+    "elapsedMs": 2215.6337999999996
+  },
+  {
+    "id": "M5-DB-02",
+    "title": "list limit and deployment namespace exclude foreign-chain fixtures",
+    "status": "passed",
+    "elapsedMs": 217.48090000000047
+  },
+  {
+    "id": "M5-REC-01",
+    "title": "database and RPC interruption recover without resending chain transactions",
+    "status": "passed",
+    "elapsedMs": 4715.528999999999
+  },
+  {
+    "id": "M5-API-02",
+    "title": "JSON body errors and oversized bodies are observable",
+    "status": "passed",
+    "elapsedMs": 97.84460000000036
+  },
+  {
+    "id": "M5-PERF-01",
+    "title": "controlled API concurrency exports measured distributions",
+    "status": "passed",
+    "elapsedMs": 27253.1324
+  },
+  {
+    "id": "M5-UI-01",
+    "title": "browser suite against real local contracts and production frontend",
+    "status": "failed",
+    "error": "\nRunning 6 tests using 1 worker\n\n(node:20772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:20772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 browser\\marketplace.spec.cjs:50:1 › M5-UI-02 application loads without wallet and has accessible form labels (2.7s)\n  ok 2 browser\\marketplace.spec.cjs:63:1 › M5-UI-03 simulated unsupported network prevents connection (830ms)\n  ok 3 browser\\marketplace.spec.cjs:70:1 › M5-UI-04 simulated wallet rejection gives actionable feedback (741ms)\n  x  4 browser\\marketplace.spec.cjs:76:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation (7.9s)\n(node:3552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  x  5 browser\\marketplace.spec.cjs:94:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal (1.5m)\n(node:25836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:25836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ok 6 browser\\marketplace.spec.cjs:145:1 › M5-UI-07 sync failure retries only indexing; rejected transaction leaves chain unchanged (2.8s)\n\n\n  1) browser\\marketplace.spec.cjs:76:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation \n\n    Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\n    Locator: getByText('0x70997970C51812dc3A010C7d01b50e0d17dc79C8', { exact: true }).first()\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n    \u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n    \u001b[2m  - waiting for getByText('0x70997970C51812dc3A010C7d01b50e0d17dc79C8', { exact: true }).first()\u001b[22m\n\n\n      86 |   await expect(page.locator('.status')).toContainText('enter a valid 0x address');\n      87 |   await role(page, 1);\n    > 88 |   await expect(page.getByText(runtime.accounts[1], { exact: true }).first()).toBeVisible();\n         |                                                                              ^\n      89 |   await page.evaluate(() => window.walletTest.switchNetwork());\n      90 |   await expect(page.locator('.status')).toContainText('Reconnect');\n      91 |   await expect(page.getByRole('button', { name: 'Create, approve & fund' })).toBeDisabled();\n        at C:\\Users\\Zimeng Tang\\COURSE_IN_NTU\\SC6106\\6106project\\qa\\browser\\marketplace.spec.cjs:88:78\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    test-results\\marketplace-M5-UI-05-real--bfde2--form-limits-and-validation\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: test-results\\marketplace-M5-UI-05-real--bfde2--form-limits-and-validation\\error-context.md\n\n    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────\n    test-results\\marketplace-M5-UI-05-real--bfde2--form-limits-and-validation\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\marketplace-M5-UI-05-real--bfde2--form-limits-and-validation\\trace.zip\n\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n  2) browser\\marketplace.spec.cjs:94:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal \n\n    \u001b[31mTest timeout of 90000ms exceeded.\u001b[39m\n\n    Error: locator.click: Test timeout of 90000ms exceeded.\n    Call log:\n    \u001b[2m  - waiting for locator('.milestone').filter({ has: locator('.milestone-head strong').filter({ hasText: 'Milestone #0' }) }).getByRole('button', { name: 'Approve', exact: true })\u001b[22m\n\n\n      112 |   await role(page, 0);\n      113 |   for (const i of [0, 2]) {\n    > 114 |     await milestone(page, i).getByRole('button', { name: 'Approve', exact: true }).click();\n          |                                                                                    ^\n      115 |     await expect(page.locator('.status')).toContainText('confirmed');\n      116 |     await expect(milestone(page, i).locator('.badge').first()).toHaveText('Settled');\n      117 |   }\n        at C:\\Users\\Zimeng Tang\\COURSE_IN_NTU\\SC6106\\6106project\\qa\\browser\\marketplace.spec.cjs:114:84\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    test-results\\marketplace-M5-UI-06-real--fb495-dence-ruling-and-withdrawal\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: test-results\\marketplace-M5-UI-06-real--fb495-dence-ruling-and-withdrawal\\error-context.md\n\n    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────\n    test-results\\marketplace-M5-UI-06-real--fb495-dence-ruling-and-withdrawal\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\marketplace-M5-UI-06-real--fb495-dence-ruling-and-withdrawal\\trace.zip\n\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n  2 failed\n    browser\\marketplace.spec.cjs:76:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation \n    browser\\marketplace.spec.cjs:94:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal \n  4 passed (2.0m)\n\n\n1 !== 0\n"
+  }
+]
