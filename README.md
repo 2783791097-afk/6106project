@@ -150,3 +150,8 @@ The [contract quickstart](contracts/INTEGRATION-QUICKSTART.md) lists these Ether
 - This is an unaudited, testnet-only coursework demo. Each order uses a single primary arbitrator and an optional backup. There is no appeal. An inactive authorized arbitrator can leave a dispute frozen. Timeouts need explicit transactions.
 - The backend has no authentication or rate limiting. Keep database credentials server-side and use the local Compose defaults only for development. The index has no background event replay or automatic reorg handling.
 - Run `npm test` in `contracts`, `node --check src/server.js` in `backend` and `npm run build` in `frontend` after installing dependencies. See [the test plan](docs/TEST_PLAN.md) for integration checks and coverage gaps.
+## Cloud deployment (Ethereum Sepolia)
+
+- **Deployment Blueprints**: `render.yaml` (Managed PostgreSQL 16 + Express API) and `frontend/vercel.json` (Vite SPA rewrites)
+- **Network**: Ethereum Sepolia (`chainId = 11155111`)
+- **Runbook**: See [docs/CLOUD_DEPLOYMENT.md](docs/CLOUD_DEPLOYMENT.md) for environment variable mapping and post-deployment verification.
