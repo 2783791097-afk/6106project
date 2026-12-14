@@ -1,0 +1,102 @@
+
+
+  Deadline ownership
+    √ permits submission one second before dueAt (789ms)
+    √ refunds the employer starting exactly at dueAt (43ms)
+    √ credits the freelancer starting exactly at reviewEnd (66ms)
+    √ blocks submission at dueAt + 0
+    √ blocks submission at dueAt + 1
+    √ approval at reviewEnd offset -1 (55ms)
+    √ approval at reviewEnd offset 0
+    √ approval at reviewEnd offset 1
+    √ dispute at reviewEnd offset -1
+    √ dispute at reviewEnd offset 0
+    √ dispute at reviewEnd offset 1
+    √ primary ruling at switchAt offset -1 (58ms)
+    √ backup ruling at switchAt offset -1
+    √ primary ruling at switchAt offset 0
+    √ backup ruling at switchAt offset 0
+    √ primary ruling at switchAt offset 1
+    √ backup ruling at switchAt offset 1
+    √ keeps the primary authorized indefinitely when there is no backup (81ms)
+
+  Cases and evidence
+    √ isolates concurrent cases, deduplicates evidence per case and keeps switchAt fixed (117ms)
+
+  Atomic rollback
+    √ restores Submitted when openCase fails, then permits approval (88ms)
+    √ rejects duplicate opens, restores Open on callback failure and allows a retry (48ms)
+    √ restores balances, allowance and order on short payment (54ms)
+    √ restores balances, allowance and order on excess payment (58ms)
+    √ restores balances, allowance and order on false return (67ms)
+    √ restores balances, allowance and order on reentrant funding (54ms)
+    √ restores credit after a failed withdrawal and permits a retry (57ms)
+
+  TrustMilestone acceptance
+    √ funds, approves and withdraws a single 200 USDC milestone (110ms)
+    √ settles 200 / 500 / 300 independently and pays 850 to freelancer, 150 back to employer (124ms)
+    √ allows intermediate withdrawals and keeps credits separate across orders
+
+  Seeded stateful model-based invariants
+seed=1 attempts=160
+seed=7 attempts=160
+seed=42 attempts=160
+seed=1337 attempts=160
+seed=20261213 attempts=160
+┌────────────────────────┬──────┬─────────┐
+│ (index)                │ hits │ minimum │
+├────────────────────────┼──────┼─────────┤
+│ createOrder            │ 59   │ 20      │
+│ fund                   │ 49   │ 20      │
+│ submit                 │ 140  │ 30      │
+│ approveMilestone       │ 33   │ 10      │
+│ raiseDispute           │ 38   │ 10      │
+│ rule                   │ 33   │ 10      │
+│ refundOverdue          │ 47   │ 10      │
+│ claimReviewTimeout     │ 68   │ 10      │
+│ withdraw               │ 132  │ 30      │
+│ Unauthorized           │ 57   │ 10      │
+│ InvalidMilestoneStatus │ 54   │ 5       │
+│ InvalidSplit           │ 15   │ 5       │
+│ NothingToWithdraw      │ 62   │ 5       │
+│ cancelOrder            │ 7    │ 0       │
+│ DeadlinePassed         │ 6    │ 0       │
+└────────────────────────┴──────┴─────────┘
+    √ matches the independent ledger after every success and revert (24998ms)
+
+  Token and binding
+    √ mints six-decimal initial supply and caps each faucet call
+    √ requires a matching, one-time resolver binding by the initializer before creation (121ms)
+
+  Order input
+    √ rejects zero freelancer
+    √ rejects zero primary
+    √ rejects employer as freelancer
+    √ rejects employer as primary
+    √ rejects freelancer as primary
+    √ rejects employer as backup
+    √ rejects freelancer as backup
+    √ rejects primary as backup
+    √ rejects empty terms
+    √ rejects zero items
+    √ rejects eleven items
+    √ rejects zero amount
+    √ rejects past dueAt
+    √ rejects total short by one unit
+    √ rejects total over by one unit
+    √ rejects reviewWindow = 0
+    √ rejects reviewWindow = 31536001
+    √ rejects arbitrationWindow = 0
+    √ rejects arbitrationWindow = 31536001
+    √ accepts ten items and the maximum windows, and rejects missing IDs
+
+  Caller and state checks
+    √ restricts cancellation and funding to the employer, and cancellation is terminal
+    √ rolls back unapproved funding and checks the earliest dueAt even in unsorted plans
+    √ blocks repeat funding, late cancellation, invalid submissions and premature settlement
+    √ checks submitted item roles, reason, repeat submission and withdrawals (65ms)
+    √ freezes disputed items, blocks fake callbacks and refuses direct case creation (62ms)
+
+
+  57 passing (27s)
+

@@ -1,0 +1,77 @@
+{
+  "format": "HTML preview; PPTX generation remains manual",
+  "results": [
+    {
+      "slide": 1,
+      "title": "TrustMilestone",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 2,
+      "title": "Payment commitment before delivery",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 3,
+      "title": "A deposit supports independent milestones",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 4,
+      "title": "Financial state stays on chain",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 5,
+      "title": "The 1000-token acceptance workflow",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 6,
+      "title": "Arbitration enforces authority and totals",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 7,
+      "title": "Verify each application boundary",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 8,
+      "title": "Verified local test results",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 9,
+      "title": "Local API latency and retrieval",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 10,
+      "title": "Gas depends on transaction state",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 11,
+      "title": "Usability needs observed user tasks",
+      "overflow": false,
+      "footerOverlap": false
+    },
+    {
+      "slide": 12,
+      "title": "Remaining release gates",
+      "overflow": false,
+      "footerOverlap": false
+    }
+  ]
+}

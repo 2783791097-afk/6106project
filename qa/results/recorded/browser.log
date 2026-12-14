@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:23904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 browser\marketplace.spec.cjs:52:1 › M5-UI-02 application loads without wallet and has accessible form labels (1.7s)
+  ok 2 browser\marketplace.spec.cjs:65:1 › M5-UI-03 simulated unsupported network prevents connection (801ms)
+  ok 3 browser\marketplace.spec.cjs:72:1 › M5-UI-04 simulated wallet rejection gives actionable feedback (700ms)
+  ok 4 browser\marketplace.spec.cjs:78:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation (2.4s)
+  ok 5 browser\marketplace.spec.cjs:96:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal (9.4s)
+  ok 6 browser\marketplace.spec.cjs:147:1 › M5-UI-07 sync failure retries only indexing; rejected transaction leaves chain unchanged (3.1s)
+
+  6 passed (22.0s)

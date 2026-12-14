@@ -1,0 +1,29 @@
+✔ M5-API-01 health, schema reapplication, malformed IDs and missing resources (2421.4436ms)
+✔ M5-SYS-01 fund, approve, dispute, evidence, split and withdrawals agree across API and SQL (3590.5976ms)
+✔ M5-SYS-02 deadline and backup transitions project correctly; concurrent cases stay isolated (1562.494ms)
+✔ M5-DB-01 idempotent and concurrent sync, exact uint256, foreign keys and rollback (2315.574ms)
+✔ M5-DB-02 list limit and deployment namespace exclude foreign-chain fixtures (327.7017ms)
+✔ M5-REC-01 database and RPC interruption recover without resending chain transactions (4454.0781ms)
+✔ M5-API-02 JSON body errors and oversized bodies are observable (96.9638ms)
+✔ M5-PERF-01 controlled API concurrency exports measured distributions (25756.0617ms)
+✔ M5-PERF-02 retrieval scales across bounded SQL fixture sizes (6184.7946ms)
+
+Running 6 tests using 1 worker
+
+  ok 1 browser\marketplace.spec.cjs:52:1 › M5-UI-02 application loads without wallet and has accessible form labels (1.7s)
+  ok 2 browser\marketplace.spec.cjs:65:1 › M5-UI-03 simulated unsupported network prevents connection (801ms)
+  ok 3 browser\marketplace.spec.cjs:72:1 › M5-UI-04 simulated wallet rejection gives actionable feedback (700ms)
+  ok 4 browser\marketplace.spec.cjs:78:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation (2.4s)
+  ok 5 browser\marketplace.spec.cjs:96:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal (9.4s)
+  ok 6 browser\marketplace.spec.cjs:147:1 › M5-UI-07 sync failure retries only indexing; rejected transaction leaves chain unchanged (3.1s)
+
+  6 passed (22.0s)
+✔ M5-UI-01 browser suite against real local contracts and production frontend (25354.0062ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85679.4567

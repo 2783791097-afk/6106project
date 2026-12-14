@@ -1,0 +1,1175 @@
+{
+  "fixtureType": "SQL-only clones with milestones, not additional confirmed blockchain orders",
+  "rows": [
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "requests": 40,
+      "concurrency": 4,
+      "returnedOrders": 4,
+      "p50Ms": 99.28979999999865,
+      "p95Ms": 105.09539999999834,
+      "p99Ms": 107.41849999999977,
+      "throughputRps": 41.22355637682058,
+      "errors": 0
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "requests": 40,
+      "concurrency": 4,
+      "returnedOrders": 54,
+      "p50Ms": 103.89800000000105,
+      "p95Ms": 117.24599999999919,
+      "p99Ms": 117.93540000000212,
+      "throughputRps": 37.99838563858617,
+      "errors": 0
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "requests": 40,
+      "concurrency": 4,
+      "returnedOrders": 100,
+      "p50Ms": 103.50099999999657,
+      "p95Ms": 116.68790000000445,
+      "p99Ms": 119.45070000000123,
+      "throughputRps": 38.42075335413179,
+      "errors": 0
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "requests": 40,
+      "concurrency": 4,
+      "returnedOrders": 100,
+      "p50Ms": 107.08030000000144,
+      "p95Ms": 120.6527999999962,
+      "p99Ms": 128.62140000000363,
+      "throughputRps": 36.92854916593178,
+      "errors": 0
+    }
+  ],
+  "samples": [
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 1,
+      "status": 200,
+      "latencyMs": 99.47839999999997
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 3,
+      "status": 200,
+      "latencyMs": 99.93639999999868
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 2,
+      "status": 200,
+      "latencyMs": 100.41530000000057
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 0,
+      "status": 200,
+      "latencyMs": 101.62309999999707
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 7,
+      "status": 200,
+      "latencyMs": 99.21160000000236
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 4,
+      "status": 200,
+      "latencyMs": 102.00830000000133
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 5,
+      "status": 200,
+      "latencyMs": 101.9864000000016
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 6,
+      "status": 200,
+      "latencyMs": 102.38640000000305
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 10,
+      "status": 200,
+      "latencyMs": 105.09539999999834
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 11,
+      "status": 200,
+      "latencyMs": 104.82540000000154
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 8,
+      "status": 200,
+      "latencyMs": 107.41849999999977
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 9,
+      "status": 200,
+      "latencyMs": 107.11779999999999
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 14,
+      "status": 200,
+      "latencyMs": 93.2806999999957
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 15,
+      "status": 200,
+      "latencyMs": 93.48969999999827
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 13,
+      "status": 200,
+      "latencyMs": 95.18239999999787
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 12,
+      "status": 200,
+      "latencyMs": 96.21590000000288
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 17,
+      "status": 200,
+      "latencyMs": 98.9369000000006
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 19,
+      "status": 200,
+      "latencyMs": 98.39319999999861
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 16,
+      "status": 200,
+      "latencyMs": 100.79819999999745
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 18,
+      "status": 200,
+      "latencyMs": 99.81440000000293
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 23,
+      "status": 200,
+      "latencyMs": 83.42399999999907
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 20,
+      "status": 200,
+      "latencyMs": 85.61249999999563
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 21,
+      "status": 200,
+      "latencyMs": 85.28579999999783
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 22,
+      "status": 200,
+      "latencyMs": 85.70840000000317
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 25,
+      "status": 200,
+      "latencyMs": 99.09850000000006
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 24,
+      "status": 200,
+      "latencyMs": 100.24579999999696
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 26,
+      "status": 200,
+      "latencyMs": 99.67109999999957
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 27,
+      "status": 200,
+      "latencyMs": 99.38409999999567
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 30,
+      "status": 200,
+      "latencyMs": 98.32489999999962
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 29,
+      "status": 200,
+      "latencyMs": 99.28979999999865
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 31,
+      "status": 200,
+      "latencyMs": 99.23790000000008
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 28,
+      "status": 200,
+      "latencyMs": 101.21199999999953
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 34,
+      "status": 200,
+      "latencyMs": 81.57360000000335
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 33,
+      "status": 200,
+      "latencyMs": 82.92609999999695
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 32,
+      "status": 200,
+      "latencyMs": 84.25670000000537
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 35,
+      "status": 200,
+      "latencyMs": 82.78609999999753
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 39,
+      "status": 200,
+      "latencyMs": 98.97490000000107
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 37,
+      "status": 200,
+      "latencyMs": 100.69150000000081
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 36,
+      "status": 200,
+      "latencyMs": 101.5619000000006
+    },
+    {
+      "addedSqlFixtures": 0,
+      "indexedOrders": 4,
+      "index": 38,
+      "status": 200,
+      "latencyMs": 100.63790000000154
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 2,
+      "status": 200,
+      "latencyMs": 103.89800000000105
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 3,
+      "status": 200,
+      "latencyMs": 106.3353999999963
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 0,
+      "status": 200,
+      "latencyMs": 109.44739999999729
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 1,
+      "status": 200,
+      "latencyMs": 111.25419999999576
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 7,
+      "status": 200,
+      "latencyMs": 93.00129999999626
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 5,
+      "status": 200,
+      "latencyMs": 99.24909999999363
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 6,
+      "status": 200,
+      "latencyMs": 97.8524000000034
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 4,
+      "status": 200,
+      "latencyMs": 105.18600000000151
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 11,
+      "status": 200,
+      "latencyMs": 94.80569999999716
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 8,
+      "status": 200,
+      "latencyMs": 102.05810000000201
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 10,
+      "status": 200,
+      "latencyMs": 100.6898000000001
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 9,
+      "status": 200,
+      "latencyMs": 104.33099999999831
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 15,
+      "status": 200,
+      "latencyMs": 98.2696999999971
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 14,
+      "status": 200,
+      "latencyMs": 103.13319999999658
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 13,
+      "status": 200,
+      "latencyMs": 107.12000000000262
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 12,
+      "status": 200,
+      "latencyMs": 112.3443000000043
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 18,
+      "status": 200,
+      "latencyMs": 92.07329999999638
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 19,
+      "status": 200,
+      "latencyMs": 91.2393000000011
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 16,
+      "status": 200,
+      "latencyMs": 101.73990000000049
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 17,
+      "status": 200,
+      "latencyMs": 100.80399999999645
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 22,
+      "status": 200,
+      "latencyMs": 94.47370000000228
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 21,
+      "status": 200,
+      "latencyMs": 98.60350000000471
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 20,
+      "status": 200,
+      "latencyMs": 102.63130000000092
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 23,
+      "status": 200,
+      "latencyMs": 98.61650000000373
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 24,
+      "status": 200,
+      "latencyMs": 113.58380000000034
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 26,
+      "status": 200,
+      "latencyMs": 111.7618999999977
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 27,
+      "status": 200,
+      "latencyMs": 111.49659999999858
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 25,
+      "status": 200,
+      "latencyMs": 117.93540000000212
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 28,
+      "status": 200,
+      "latencyMs": 103.38070000000153
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 30,
+      "status": 200,
+      "latencyMs": 102.04080000000249
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 29,
+      "status": 200,
+      "latencyMs": 105.89979999999923
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 31,
+      "status": 200,
+      "latencyMs": 104.17599999999948
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 35,
+      "status": 200,
+      "latencyMs": 103.61779999999999
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 34,
+      "status": 200,
+      "latencyMs": 107.51009999999951
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 32,
+      "status": 200,
+      "latencyMs": 114.54320000000007
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 33,
+      "status": 200,
+      "latencyMs": 114.68630000000121
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 39,
+      "status": 200,
+      "latencyMs": 108.98819999999978
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 36,
+      "status": 200,
+      "latencyMs": 117.28879999999481
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 37,
+      "status": 200,
+      "latencyMs": 117.24599999999919
+    },
+    {
+      "addedSqlFixtures": 50,
+      "indexedOrders": 54,
+      "index": 38,
+      "status": 200,
+      "latencyMs": 116.29780000000028
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 0,
+      "status": 200,
+      "latencyMs": 103.50099999999657
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 3,
+      "status": 200,
+      "latencyMs": 107.28190000000177
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 2,
+      "status": 200,
+      "latencyMs": 109.89410000000498
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 1,
+      "status": 200,
+      "latencyMs": 112.12200000000303
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 5,
+      "status": 200,
+      "latencyMs": 101.08580000000075
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 4,
+      "status": 200,
+      "latencyMs": 111.71579999999813
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 6,
+      "status": 200,
+      "latencyMs": 107.4910000000018
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 7,
+      "status": 200,
+      "latencyMs": 111.77500000000146
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 9,
+      "status": 200,
+      "latencyMs": 92.78779999999824
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 8,
+      "status": 200,
+      "latencyMs": 101.27180000000226
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 11,
+      "status": 200,
+      "latencyMs": 87.99870000000374
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 10,
+      "status": 200,
+      "latencyMs": 96.7265999999945
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 13,
+      "status": 200,
+      "latencyMs": 110.52260000000388
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 15,
+      "status": 200,
+      "latencyMs": 108.7074999999968
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 12,
+      "status": 200,
+      "latencyMs": 119.45070000000123
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 14,
+      "status": 200,
+      "latencyMs": 116.68790000000445
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 19,
+      "status": 200,
+      "latencyMs": 84.87310000000434
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 16,
+      "status": 200,
+      "latencyMs": 96.38169999999809
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 18,
+      "status": 200,
+      "latencyMs": 91.8492000000042
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 17,
+      "status": 200,
+      "latencyMs": 98.89620000000286
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 23,
+      "status": 200,
+      "latencyMs": 94.63999999999942
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 20,
+      "status": 200,
+      "latencyMs": 105.39190000000235
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 22,
+      "status": 200,
+      "latencyMs": 102.07580000000598
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 21,
+      "status": 200,
+      "latencyMs": 107.47379999999976
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 25,
+      "status": 200,
+      "latencyMs": 99.91999999999825
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 26,
+      "status": 200,
+      "latencyMs": 99.14199999999983
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 27,
+      "status": 200,
+      "latencyMs": 98.8669000000009
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 24,
+      "status": 200,
+      "latencyMs": 108.73559999999998
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 31,
+      "status": 200,
+      "latencyMs": 99.71830000000045
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 29,
+      "status": 200,
+      "latencyMs": 106.62229999999545
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 28,
+      "status": 200,
+      "latencyMs": 110.44970000000467
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 30,
+      "status": 200,
+      "latencyMs": 107.83909999999742
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 34,
+      "status": 200,
+      "latencyMs": 106.65529999999853
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 33,
+      "status": 200,
+      "latencyMs": 111.24179999999615
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 35,
+      "status": 200,
+      "latencyMs": 109.776300000005
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 32,
+      "status": 200,
+      "latencyMs": 118.51109999999608
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 38,
+      "status": 200,
+      "latencyMs": 93.50140000000101
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 37,
+      "status": 200,
+      "latencyMs": 98.05879999999888
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 36,
+      "status": 200,
+      "latencyMs": 102.69989999999962
+    },
+    {
+      "addedSqlFixtures": 100,
+      "indexedOrders": 104,
+      "index": 39,
+      "status": 200,
+      "latencyMs": 97.45840000000317
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 2,
+      "status": 200,
+      "latencyMs": 104.58419999999751
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 1,
+      "status": 200,
+      "latencyMs": 106.61160000000382
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 0,
+      "status": 200,
+      "latencyMs": 108.69739999999729
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 3,
+      "status": 200,
+      "latencyMs": 110.17459999999846
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 4,
+      "status": 200,
+      "latencyMs": 98.04820000000473
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 6,
+      "status": 200,
+      "latencyMs": 96.69380000000092
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 7,
+      "status": 200,
+      "latencyMs": 97.32749999999942
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 5,
+      "status": 200,
+      "latencyMs": 103.41370000000461
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 10,
+      "status": 200,
+      "latencyMs": 111.92470000000321
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 8,
+      "status": 200,
+      "latencyMs": 119.07849999999598
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 9,
+      "status": 200,
+      "latencyMs": 118.07070000000385
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 11,
+      "status": 200,
+      "latencyMs": 115.21880000000237
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 15,
+      "status": 200,
+      "latencyMs": 96.27040000000125
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 12,
+      "status": 200,
+      "latencyMs": 104.69869999999355
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 14,
+      "status": 200,
+      "latencyMs": 105.06070000000182
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 13,
+      "status": 200,
+      "latencyMs": 107.69200000000274
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 16,
+      "status": 200,
+      "latencyMs": 111.35160000000178
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 17,
+      "status": 200,
+      "latencyMs": 110.24620000000141
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 18,
+      "status": 200,
+      "latencyMs": 107.57920000000013
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 19,
+      "status": 200,
+      "latencyMs": 108.81930000000284
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 23,
+      "status": 200,
+      "latencyMs": 102.02720000000409
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 22,
+      "status": 200,
+      "latencyMs": 107.08030000000144
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 20,
+      "status": 200,
+      "latencyMs": 114.11900000000605
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 21,
+      "status": 200,
+      "latencyMs": 116.06689999999799
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 26,
+      "status": 200,
+      "latencyMs": 113.81139999999868
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 25,
+      "status": 200,
+      "latencyMs": 120.6527999999962
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 27,
+      "status": 200,
+      "latencyMs": 115.90209999999934
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 24,
+      "status": 200,
+      "latencyMs": 128.62140000000363
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 31,
+      "status": 200,
+      "latencyMs": 106.72559999999794
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 28,
+      "status": 200,
+      "latencyMs": 117.73449999999866
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 30,
+      "status": 200,
+      "latencyMs": 114.86099999999715
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 29,
+      "status": 200,
+      "latencyMs": 120.83120000000054
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 34,
+      "status": 200,
+      "latencyMs": 95.07590000000346
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 32,
+      "status": 200,
+      "latencyMs": 103.5853999999963
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 35,
+      "status": 200,
+      "latencyMs": 98.28500000000349
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 33,
+      "status": 200,
+      "latencyMs": 106.80210000000079
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 38,
+      "status": 200,
+      "latencyMs": 91.16560000000027
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 36,
+      "status": 200,
+      "latencyMs": 102.19550000000163
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 39,
+      "status": 200,
+      "latencyMs": 95.28259999999864
+    },
+    {
+      "addedSqlFixtures": 1000,
+      "indexedOrders": 1004,
+      "index": 37,
+      "status": 200,
+      "latencyMs": 103.72469999999885
+    }
+  ]
+}

@@ -147,9 +147,9 @@ Sources: docs/member5/TEST_REPORT.md and qa/results/recorded/source-manifest.jso
 
 | List workers | P50 ms | P95 ms | P99 ms | Requests/s |
 | --- | --- | --- | --- | --- |
-| 1 | 89.7 | 105.5 | 119.4 | 11.0 |
-| 4 | 131.1 | 241.1 | 246.1 | 28.2 |
-| 8 | 154.8 | 185.2 | 191.3 | 47.6 |
+| 1 | 84.0 | 98.5 | 101.0 | 11.8 |
+| 4 | 94.9 | 100.7 | 102.3 | 42.8 |
+| 8 | 118.1 | 128.0 | 132.2 | 64.1 |
 
 Speaker notes: All services share a local Windows host. SQL scaling rows are synthetic index fixtures. Short closed-loop cells do not establish production capacity or Ethereum performance.
 
