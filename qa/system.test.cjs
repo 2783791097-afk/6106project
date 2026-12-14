@@ -142,10 +142,15 @@ check('M5-DB-02', 'list limit and deployment namespace exclude foreign-chain fix
     employer_address, freelancer_address, primary_arbitrator, backup_arbitrator, terms_hash,
     review_window, arbitration_window, total_amount, milestone_count, settled_count, status,
     employer_claimable, freelancer_claimable, now() + interval '1 day', now() FROM orders WHERE id=$1`, [source]);
+  await c.db.query(`INSERT INTO orders SELECT chain_id, $2, '888888',
+    employer_address, freelancer_address, primary_arbitrator, backup_arbitrator, terms_hash,
+    review_window, arbitration_window, total_amount, milestone_count, settled_count, status,
+    employer_claimable, freelancer_claimable, now() + interval '1 day', now() FROM orders WHERE id=$1`, [source, c.other.address]);
   const list = await c.http('/api/orders');
   assert.equal(list.json.data.length, 100); assert.equal(list.json.data[0].id, '100101');
   assert.ok(list.json.data.every(o => o.chain_id === '31337'));
   assert.equal((await c.http('/api/orders/999999')).status, 404);
+  assert.equal((await c.http('/api/orders/888888')).status, 404);
   await c.db.query("DELETE FROM orders WHERE id::numeric >= 100000");
 });
 

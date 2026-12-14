@@ -10,6 +10,7 @@ const files = [
   'contracts/hardhat.config.js', 'contracts/package-lock.json', 'backend/package-lock.json',
   'frontend/package-lock.json', 'qa/package-lock.json', 'frontend/src/App.jsx', 'frontend/src/contract.js',
   ...fs.readdirSync(path.join(root, 'contracts/contracts')).filter(n => n.endsWith('.sol')).map(n=>'contracts/contracts/'+n),
+  'contracts/contracts/interfaces/IEscrow.sol', 'contracts/contracts/interfaces/IDisputeResolution.sol',
   ...fs.readdirSync(__dirname).filter(n => n.endsWith('.cjs')).map(n=>'qa/'+n), 'qa/browser/marketplace.spec.cjs'
 ];
 write('source-manifest.json', {

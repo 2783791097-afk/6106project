@@ -22,6 +22,7 @@ async function wallet(page, mode = 'chain') {
         if (method === 'eth_sendTransaction' && window.walletTest.rejectTransaction) {
           window.walletTest.rejectTransaction = false; const e = Error('User rejected request'); e.code = 4001; throw e;
         }
+        if (method === 'eth_sendTransaction') window.walletTest.sentTransactions++;
         const response = await window.localRpc({ method, params });
         if (response.error) { const e = Error(response.error.message); Object.assign(e, response.error); throw e; }
         return response.result;
@@ -30,7 +31,8 @@ async function wallet(page, mode = 'chain') {
     window.walletTest = {
       switchAccount(i) { index = i; for (const fn of handlers.accountsChanged || []) fn([accounts[index]]); },
       switchNetwork() { wrong = !wrong; for (const fn of handlers.chainChanged || []) fn(wrong ? '0x1' : '0x7a69'); },
-      rejectTransaction: false
+      rejectTransaction: false,
+      sentTransactions: 0
     };
   }, { accounts: runtime.accounts, mode });
 }
@@ -145,14 +147,27 @@ test('M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and 
 test('M5-UI-07 sync failure retries only indexing; rejected transaction leaves chain unchanged', async ({ page }) => {
   await wallet(page); await page.goto('/'); await connect(page);
   await page.route('**/api/orders/*/sync', route => route.fulfill({ status: 503, body: '{}' }));
+  await page.getByLabel('Freelancer address', { exact: true }).fill(runtime.accounts[1]);
+  await page.getByLabel('Primary arbitrator address', { exact: true }).fill(runtime.accounts[2]);
+  await page.getByLabel(/Agreed terms/).fill('Confirmed funding despite unavailable index');
+  for (let i=0;i<2;i++) await page.getByRole('button', { name: 'Remove', exact: true }).last().click();
+  await page.getByRole('button', { name: 'Create, approve & fund' }).click();
+  await expect(page.locator('.status')).toContainText('created and funded: confirmed');
+  await expect(page.locator('.status')).toContainText('Backend sync failed');
+  const id = await page.getByLabel('Order ID', { exact: true }).inputValue();
+  expect((await fetch(`${runtime.api}/api/orders/${id}`)).status).toBe(404);
+  const sends = await page.evaluate(() => window.walletTest.sentTransactions);
   await page.getByRole('button', { name: 'Sync selected order', exact: true }).click();
   await expect(page.locator('.status')).toContainText('Backend sync failed');
   await page.unroute('**/api/orders/*/sync');
   await page.getByRole('button', { name: 'Sync selected order', exact: true }).click();
   await expect(page.locator('.status')).toContainText('indexed by backend');
+  expect(await page.evaluate(() => window.walletTest.sentTransactions)).toBe(sends);
+  expect((await (await fetch(`${runtime.api}/api/orders/${id}`)).json()).data.order.status).toBe(1);
   await page.evaluate(() => { window.walletTest.rejectTransaction = true; });
   await page.getByRole('button', { name: 'Claim 10,000 test USDC' }).click();
   await expect(page.locator('.status')).toContainText('Request rejected in the wallet');
+  expect(await page.evaluate(() => window.walletTest.sentTransactions)).toBe(sends);
   await page.getByLabel('Order ID', { exact: true }).fill('999999');
   await expect(page.getByRole('button', { name: 'Sync selected order', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Load', exact: true }).click();

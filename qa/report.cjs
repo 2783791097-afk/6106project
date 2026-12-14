@@ -59,7 +59,7 @@ allocated and withdrawn, zero remaining credits, and exact SQL/API projections.
 
 ${fs.readFileSync(path.join(output,'api-benchmark.md'),'utf8')}
 
-Each cell has 60 requests after five warmups, using bounded closed-loop workers.
+Each cell has ${perf.rows[0].requests} requests after five warmups, using bounded closed-loop workers.
 Total measured requests: ${perf.samples.length}, errors: ${perf.rows.reduce((n,r)=>n+r.errors,0)}.
 Percentiles use nearest rank and include complete response bodies. These short
 local cells do not establish sustained capacity or a reliable production P99.
