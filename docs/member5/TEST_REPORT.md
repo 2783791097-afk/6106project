@@ -114,7 +114,8 @@ run remains archived separately; this report uses the final executed results.
 
 Pending: actual MetaMask extension acceptance, keyboard/screen-reader/contrast
 review, real user study, public testnet revalidation/timing, host/container restart,
-cloud deployment, and hosted GitHub Actions outcome. Case/evidence DB history,
+cloud deployment. Hosted CI subsequently passed at 2f05af0, as recorded in
+[CI_REPORT.md](CI_REPORT.md). Case/evidence DB history,
 automatic replay/reorg recovery, authentication/rate limits and pagination remain
 architecture limitations. No Pending item is included in the pass count.
 

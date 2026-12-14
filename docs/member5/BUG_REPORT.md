@@ -52,4 +52,5 @@ browser installation, so system tests were skipped on that run, not passed.
 The existing contract job passed its contract step. Pin the new system job to
 Ubuntu 24.04, which is supported by the locked package. This affects CI setup
 only; Windows local test results remain unchanged. Hosted retest status is
-reported separately from local evidence in the delivery summary.
+recorded separately from local evidence in [CI_REPORT.md](CI_REPORT.md): both
+jobs passed on the rerun at 2f05af0.

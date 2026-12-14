@@ -15,7 +15,7 @@
 | R11 validation / error behavior | app.param and 16 KiB JSON parser | API-01/02, UI-05/07 | See BUG_REPORT.md |
 | R12 wallet and dashboard | getContracts, account/network listeners | UI-02 through UI-07 | Actual MetaMask and accessibility audit |
 | R13 local performance / gas | response body completion, receipts | PERF-01, transactions.json, API JSON/CSV | Public-network timings and sustained load |
-| R14 reproducible deployment and CI | locked installs, service readiness | baseline.json, CI workflow, qa/README.md | Hosted Actions result after push |
+| R14 reproducible deployment and CI | locked installs, service readiness | baseline.json, CI workflow, qa/README.md, successful hosted run in CI_REPORT.md | Public/hosted application deployment remains separate |
 | R15 stakeholder impact and adoption | role scenarios and questionnaire | Procedure only, USER_TESTING.md | Recruit and observe participants |
 
 Statuses and counts come from TEST_REPORT.md and its evidence manifest. A requirement

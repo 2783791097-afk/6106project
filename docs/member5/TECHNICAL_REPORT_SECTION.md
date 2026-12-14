@@ -138,4 +138,5 @@ guaranteed fallback if the last authorized arbitrator remains inactive. CI now
 retains the original build/regression job and adds isolated PostgreSQL/Chromium
 system verification with artifact upload. A successful local run supports a
 coursework demonstration; real wallet acceptance, human usability assessment,
-hosted CI results and public deployment validation remain explicit release gates.
+public deployment validation remain explicit release gates. Hosted CI passed
+both jobs at 2f05af0; CI_REPORT.md records that separate Linux execution.

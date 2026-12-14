@@ -1,0 +1,52 @@
+{
+  "commit": "2f05af0359e3747984d36aa2da11c41e3389fe35",
+  "observedAt": "2026-12-14T06:53:15.876Z",
+  "runId": 49230150086,
+  "url": "https://github.com/2783791097-afk/6106project/actions/runs/49230150086",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "jobId": 151451936207,
+      "name": "verify",
+      "conclusion": "success",
+      "validationLines": [
+        "2026-12-14T06:49:53.1432505Z Image: ubuntu-26.04",
+        "2026-12-14T06:49:55.6685589Z node: v22.23.5",
+        "2026-12-14T06:50:03.4987088Z Compiled 20 Solidity files successfully (evm target: paris).",
+        "2026-12-14T06:50:16.3945656Z   57 passing (12s)",
+        "2026-12-14T06:50:19.7453938Z \u001b[32m✓ built in 1.28s\u001b[39m"
+      ]
+    },
+    {
+      "jobId": 151451936558,
+      "name": "member5-system",
+      "conclusion": "success",
+      "validationLines": [
+        "2026-12-14T06:49:52.6296689Z Image: ubuntu-24.04",
+        "2026-12-14T06:50:09.7548746Z node: v22.23.5",
+        "2026-12-14T06:50:17.6938631Z Compiled 20 Solidity files successfully (evm target: paris).",
+        "2026-12-14T06:50:42.4709379Z ✔ M5-API-01 health, schema reapplication, malformed IDs and missing resources (974.075071ms)",
+        "2026-12-14T06:50:44.4782436Z ✔ M5-SYS-01 fund, approve, dispute, evidence, split and withdrawals agree across API and SQL (2008.635791ms)",
+        "2026-12-14T06:50:45.2745811Z ✔ M5-SYS-02 deadline and backup transitions project correctly; concurrent cases stay isolated (796.063483ms)",
+        "2026-12-14T06:50:46.5773939Z ✔ M5-DB-01 idempotent and concurrent sync, exact uint256, foreign keys and rollback (1302.077968ms)",
+        "2026-12-14T06:50:46.7410993Z ✔ M5-DB-02 list limit and deployment namespace exclude foreign-chain fixtures (164.083303ms)",
+        "2026-12-14T06:50:48.6858347Z ✔ M5-REC-01 database and RPC interruption recover without resending chain transactions (1945.101885ms)",
+        "2026-12-14T06:50:48.7418612Z ✔ M5-API-02 JSON body errors and oversized bodies are observable (55.519789ms)",
+        "2026-12-14T06:51:03.9754570Z ✔ M5-PERF-01 controlled API concurrency exports measured distributions (15232.722566ms)",
+        "2026-12-14T06:51:07.7374940Z ✔ M5-PERF-02 retrieval scales across bounded SQL fixture sizes (3758.824656ms)",
+        "2026-12-14T06:51:10.4361499Z   ✓  1 browser/marketplace.spec.cjs:52:1 › M5-UI-02 application loads without wallet and has accessible form labels (473ms)",
+        "2026-12-14T06:51:10.8001042Z   ✓  2 browser/marketplace.spec.cjs:65:1 › M5-UI-03 simulated unsupported network prevents connection (351ms)",
+        "2026-12-14T06:51:11.1998026Z   ✓  3 browser/marketplace.spec.cjs:72:1 › M5-UI-04 simulated wallet rejection gives actionable feedback (382ms)",
+        "2026-12-14T06:51:12.5059174Z   ✓  4 browser/marketplace.spec.cjs:78:1 › M5-UI-05 real-chain connection, account/network switches, form limits and validation (1.3s)",
+        "2026-12-14T06:51:18.5770539Z   ✓  5 browser/marketplace.spec.cjs:96:1 › M5-UI-06 real-chain create/fund, deliveries, dispute/evidence, ruling and withdrawal (6.1s)",
+        "2026-12-14T06:51:19.9118815Z   ✓  6 browser/marketplace.spec.cjs:147:1 › M5-UI-07 sync failure retries only indexing; rejected transaction leaves chain unchanged (1.3s)",
+        "2026-12-14T06:51:19.9517852Z   6 passed (11.0s)",
+        "2026-12-14T06:51:20.0313618Z ✔ M5-UI-01 browser suite against real local contracts and production frontend (12298.07599ms)",
+        "2026-12-14T06:51:32.0590929Z ℹ tests 10",
+        "2026-12-14T06:51:32.0592141Z ℹ pass 10",
+        "2026-12-14T06:51:32.0592538Z ℹ fail 0"
+      ]
+    }
+  ],
+  "note": "Filtered log evidence only; hosted measurements are separate from the recorded Windows benchmark."
+}

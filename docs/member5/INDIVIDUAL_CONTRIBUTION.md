@@ -41,7 +41,8 @@ verification.
 
 Outstanding: actual MetaMask extension acceptance, participant recruitment and
 questionnaire sessions, full accessibility review, public testnet retiming,
-cloud/hosted deployment and hosted Actions outcome. No participants, survey
+cloud/hosted deployment. Hosted CI passed both jobs at 2f05af0; see CI_REPORT.md.
+No participants, survey
 responses or public-network measurements are invented. Case/evidence history,
 automatic event replay/reorg support and pagination require separate product
 changes. See BUG_REPORT.md for the scope and disposition of limitations.

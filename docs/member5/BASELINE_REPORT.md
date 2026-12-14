@@ -44,3 +44,5 @@ frontend and qa; install Chromium with `npx.cmd --prefix qa playwright install c
 `node qa/baseline.cjs`; `node qa/run.cjs`. Full reproduction and cleanup are
 in [qa/README.md](../../qa/README.md). Evidence metadata retains actual execution
 timestamps; final documentation commit dates are not substituted for test dates.
+Hosted CI later passed at 2f05af0; see [CI_REPORT.md](CI_REPORT.md) for that
+separate Linux verification and its earlier runner-compatibility failure.

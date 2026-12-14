@@ -7,9 +7,11 @@ Solidity, frontend components and schema remain the existing team implementation
 ```text
 A	docs/member5/BASELINE_REPORT.md
 A	docs/member5/BUG_REPORT.md
+A	docs/member5/CI_REPORT.md
 A	docs/member5/DEMO_CHECKLIST.md
 A	docs/member5/DEMO_SCRIPT.md
 A	docs/member5/EVALUATION_METRICS.md
+A	docs/member5/FILES_CHANGED.md
 A	docs/member5/INDIVIDUAL_CONTRIBUTION.md
 A	docs/member5/PRESENTATION.md
 A	docs/member5/REQUIREMENTS_TRACEABILITY.md
@@ -34,9 +36,11 @@ A	qa/package.json
 A	qa/playwright.config.cjs
 A	qa/presentation.cjs
 A	qa/report.cjs
+A	qa/results/hosted/ci-verification.json
 A	qa/results/initial/api-body-observations.json
 A	qa/results/initial/baseline.json
 A	qa/results/initial/browser.log
+A	qa/results/initial/ci-first-run.json
 A	qa/results/initial/system-results.json
 A	qa/results/recorded/api-benchmark.csv
 A	qa/results/recorded/api-benchmark.json
@@ -80,5 +84,4 @@ A	qa/system.test.cjs
 M	.github/workflows/ci.yml
 M	backend/src/server.js
 M	docs/TEST_PLAN.md
-A	docs/member5/FILES_CHANGED.md
 ```
